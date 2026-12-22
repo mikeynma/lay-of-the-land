@@ -32,3 +32,7 @@ const calm = () => document.querySelectorAll('video[autoplay]').forEach(v => {
 })
 calm()
 still.addEventListener('change', calm)
+
+// One clip at a time: starting one stops the others.
+const clips = [...document.querySelectorAll('audio')]
+clips.forEach(a => a.addEventListener('play', () => clips.forEach(b => { if (b !== a) b.pause() })))

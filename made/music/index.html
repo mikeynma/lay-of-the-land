@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music that keeps watch: how Lay of the Land was made</title>
+<meta name="description" content="Four gods, four themes, four moods each, and voices that drop out as you lose. How the music in Lay of the Land follows the game on the ZX Spectrum Next. With things to hear, and the Z80N code.">
+<meta property="og:title" content="Music that keeps watch: how Lay of the Land was made">
+<meta property="og:description" content="Four gods, four themes, four moods each, and voices that drop out as you lose. How the music in Lay of the Land follows the game on the ZX Spectrum Next. With things to hear, and the Z80N code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mikeynma.github.io/lay-of-the-land/made/music/">
+<meta property="og:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://mikeynma.github.io/lay-of-the-land/made/music/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta name="theme-color" content="#00001a">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/lay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/next/">&larr; All ZX Spectrum Next games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon-32.png" width="32" height="32" alt=""><span>Lay of the Land</span></a>
+    <nav aria-label="Pages"><a href="../../#play">The game</a><a href="../../#made">How it’s made</a><a href="../../#changes">News</a></nav>
+  </div>
+</header>
+<main id="main" class="article">
+<div class="wrap">
+<a class="back" href="../../#made">&lsaquo; How this was made</a>
+
+<h1>Music that keeps watch</h1>
+<p class="lead">Each god has a theme, and it knows how you’re doing. It tenses when a rival leans on a village of yours, picks up its drums when something is about to be hit, and thins to wind when nothing is going on. If your believers leave, so does the band.</p>
+
+<div class="clips">
+<figure class="clip"><figcaption><b>The Ledger-Father</b>A stiff march, a little out of breath.</figcaption><audio controls preload="metadata" src="ledger-father.mp3" aria-label="The Ledger-Father"></audio></figure>
+<figure class="clip"><figcaption><b>The Green Widow</b>A slow waltz with a few wrong notes. She knows.</figcaption><audio controls preload="metadata" src="green-widow.mp3" aria-label="The Green Widow"></audio></figure>
+<figure class="clip"><figcaption><b>The Deep Mother</b>A work song, a long way down.</figcaption><audio controls preload="metadata" src="deep-mother.mp3" aria-label="The Deep Mother"></audio></figure>
+<figure class="clip"><figcaption><b>The Hunger</b>War drums, and a howl on three notes.</figcaption><audio controls preload="metadata" src="hunger.mp3" aria-label="The Hunger"></audio></figure>
+</div>
+<p class="small">These are made by the same script that builds the music into the game, from the same tune files, through its own copy of the player and the sound chips. They aren’t recorded from a Next.</p>
+
+<h2>One tune, four moods</h2>
+<p>A theme isn’t four pieces of music. It’s one, with more parts written than you ever hear at once, all over the same chords. Every part belongs to one or more of four moods: calm, tension, battle and quiet.</p>
+<p>All of them play all the time. The ones that don’t belong to the mood of the moment are silent, but they still count their bars. So when the mood changes there’s nothing to start and nothing to line up: the right parts are already in the right place.</p>
+<figure class="diagram"><!--voices--><svg viewBox="0 0 1040 566" role="img" aria-label="Six rows, one for each voice, and four columns, one for each mood, showing the notes of the same two bars. Calm: the tune, its echo, chords, a slow bass and a few soft drum strokes. Tension: the same with a second voice of chords and a busier, louder drum. Battle: faster still, the bass and the drums on every beat and between. Quiet: no tune or echo, only two long held notes and a stretch of wind."><g font-family="Vollkorn, Georgia, serif" font-size="30" fill="#f4efe2"><text x="16" y="149">Tune</text><text x="16" y="213">Echo</text><text x="16" y="277">Chords</text><text x="16" y="341">Chords</text><text x="16" y="405">Bass</text><text x="16" y="469">Drums</text><text x="134" y="42" fill="#f6c448" font-weight="600">Calm</text><text x="134" y="82" fill="#cfc5b2">107 BPM</text><rect x="134" y="109" width="212" height="58" fill="#171626"/><rect x="134" y="173" width="212" height="58" fill="#171626"/><rect x="134" y="237" width="212" height="58" fill="#171626"/><rect x="134" y="301" width="212" height="58" fill="#171626"/><rect x="134" y="365" width="212" height="58" fill="#171626"/><rect x="134" y="429" width="212" height="58" fill="#171626"/><rect x="239.0" y="109" width="2" height="378" fill="#35334a"/><rect x="134.0" y="138.8" width="17.9" height="8.0" fill="#f6c448"/><rect x="153.9" y="138.8" width="4.6" height="8.0" fill="#f6c448"/><rect x="160.5" y="115.0" width="24.5" height="8.0" fill="#f6c448"/><rect x="187.0" y="138.8" width="17.9" height="8.0" fill="#f6c448"/><rect x="206.9" y="138.8" width="4.6" height="8.0" fill="#f6c448"/><rect x="213.5" y="153.0" width="24.5" height="8.0" fill="#f6c448"/><rect x="240.0" y="138.8" width="11.2" height="8.0" fill="#f6c448"/><rect x="253.2" y="129.2" width="11.2" height="8.0" fill="#f6c448"/><rect x="266.5" y="124.5" width="11.2" height="8.0" fill="#f6c448"/><rect x="279.8" y="129.2" width="11.2" height="8.0" fill="#f6c448"/><rect x="293.0" y="138.8" width="24.5" height="8.0" fill="#f6c448"/><rect x="153.9" y="202.8" width="17.9" height="8.0" fill="#7d7890"/><rect x="173.8" y="202.8" width="4.6" height="8.0" fill="#7d7890"/><rect x="180.4" y="179.0" width="24.5" height="8.0" fill="#7d7890"/><rect x="206.9" y="202.8" width="17.9" height="8.0" fill="#7d7890"/><rect x="226.8" y="202.8" width="4.6" height="8.0" fill="#7d7890"/><rect x="233.4" y="217.0" width="24.5" height="8.0" fill="#7d7890"/><rect x="259.9" y="202.8" width="11.2" height="8.0" fill="#7d7890"/><rect x="273.1" y="193.2" width="11.2" height="8.0" fill="#7d7890"/><rect x="286.4" y="188.5" width="11.2" height="8.0" fill="#7d7890"/><rect x="299.6" y="193.2" width="11.2" height="8.0" fill="#7d7890"/><rect x="312.9" y="202.8" width="24.5" height="8.0" fill="#7d7890"/><rect x="160.5" y="249.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="213.5" y="249.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="266.5" y="249.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="319.5" y="249.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="332.8" y="243.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="134.0" y="409.0" width="6.5" height="8.0" fill="#e0782c"/><rect x="160.5" y="395.0" width="20.7" height="8.0" fill="#e0782c"/><rect x="187.0" y="409.0" width="6.5" height="8.0" fill="#e0782c"/><rect x="213.5" y="395.0" width="20.7" height="8.0" fill="#e0782c"/><rect x="240.0" y="409.0" width="6.5" height="8.0" fill="#e0782c"/><rect x="266.5" y="395.0" width="20.7" height="8.0" fill="#e0782c"/><rect x="293.0" y="409.0" width="6.5" height="8.0" fill="#e0782c"/><rect x="319.5" y="395.0" width="20.7" height="8.0" fill="#e0782c"/><rect x="160.5" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="213.5" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="226.8" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="233.4" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="266.5" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="319.5" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="332.8" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="339.4" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><text x="357" y="42" fill="#f6c448" font-weight="600">Tension</text><text x="357" y="82" fill="#cfc5b2">107 BPM</text><rect x="357" y="109" width="212" height="58" fill="#171626"/><rect x="357" y="173" width="212" height="58" fill="#171626"/><rect x="357" y="237" width="212" height="58" fill="#171626"/><rect x="357" y="301" width="212" height="58" fill="#171626"/><rect x="357" y="365" width="212" height="58" fill="#171626"/><rect x="357" y="429" width="212" height="58" fill="#171626"/><rect x="462.0" y="109" width="2" height="378" fill="#35334a"/><rect x="357.0" y="138.8" width="17.9" height="8.0" fill="#f6c448"/><rect x="376.9" y="138.8" width="4.6" height="8.0" fill="#f6c448"/><rect x="383.5" y="115.0" width="24.5" height="8.0" fill="#f6c448"/><rect x="410.0" y="138.8" width="17.9" height="8.0" fill="#f6c448"/><rect x="429.9" y="138.8" width="4.6" height="8.0" fill="#f6c448"/><rect x="436.5" y="153.0" width="24.5" height="8.0" fill="#f6c448"/><rect x="463.0" y="138.8" width="11.2" height="8.0" fill="#f6c448"/><rect x="476.2" y="129.2" width="11.2" height="8.0" fill="#f6c448"/><rect x="489.5" y="124.5" width="11.2" height="8.0" fill="#f6c448"/><rect x="502.8" y="129.2" width="11.2" height="8.0" fill="#f6c448"/><rect x="516.0" y="138.8" width="24.5" height="8.0" fill="#f6c448"/><rect x="376.9" y="202.8" width="17.9" height="8.0" fill="#7d7890"/><rect x="396.8" y="202.8" width="4.6" height="8.0" fill="#7d7890"/><rect x="403.4" y="179.0" width="24.5" height="8.0" fill="#7d7890"/><rect x="429.9" y="202.8" width="17.9" height="8.0" fill="#7d7890"/><rect x="449.8" y="202.8" width="4.6" height="8.0" fill="#7d7890"/><rect x="456.4" y="217.0" width="24.5" height="8.0" fill="#7d7890"/><rect x="482.9" y="202.8" width="11.2" height="8.0" fill="#7d7890"/><rect x="496.1" y="193.2" width="11.2" height="8.0" fill="#7d7890"/><rect x="509.4" y="188.5" width="11.2" height="8.0" fill="#7d7890"/><rect x="522.6" y="193.2" width="11.2" height="8.0" fill="#7d7890"/><rect x="535.9" y="202.8" width="24.5" height="8.0" fill="#7d7890"/><rect x="383.5" y="249.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="436.5" y="249.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="489.5" y="249.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="542.5" y="249.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="555.8" y="243.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="383.5" y="345.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="436.5" y="345.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="489.5" y="345.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="542.5" y="345.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="555.8" y="307.0" width="4.6" height="8.0" fill="#a9503c"/><rect x="357.0" y="409.0" width="6.5" height="8.0" fill="#e0782c"/><rect x="383.5" y="395.0" width="20.7" height="8.0" fill="#e0782c"/><rect x="410.0" y="409.0" width="6.5" height="8.0" fill="#e0782c"/><rect x="436.5" y="395.0" width="20.7" height="8.0" fill="#e0782c"/><rect x="463.0" y="409.0" width="6.5" height="8.0" fill="#e0782c"/><rect x="489.5" y="395.0" width="20.7" height="8.0" fill="#e0782c"/><rect x="516.0" y="409.0" width="6.5" height="8.0" fill="#e0782c"/><rect x="542.5" y="395.0" width="20.7" height="8.0" fill="#e0782c"/><rect x="357.0" y="441.1" width="4.0" height="39.9" fill="#a9503c"/><rect x="383.5" y="441.1" width="4.0" height="39.9" fill="#a9503c"/><rect x="396.8" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="403.4" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="410.0" y="441.1" width="4.0" height="39.9" fill="#a9503c"/><rect x="436.5" y="441.1" width="4.0" height="39.9" fill="#a9503c"/><rect x="449.8" y="441.1" width="4.0" height="39.9" fill="#a9503c"/><rect x="463.0" y="441.1" width="4.0" height="39.9" fill="#a9503c"/><rect x="489.5" y="441.1" width="4.0" height="39.9" fill="#a9503c"/><rect x="502.8" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="509.4" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="516.0" y="441.1" width="4.0" height="39.9" fill="#a9503c"/><rect x="529.2" y="441.1" width="4.0" height="39.9" fill="#a9503c"/><rect x="535.9" y="441.1" width="4.0" height="39.9" fill="#a9503c"/><rect x="542.5" y="441.1" width="4.0" height="39.9" fill="#a9503c"/><rect x="555.8" y="441.1" width="4.0" height="39.9" fill="#a9503c"/><text x="580" y="42" fill="#f6c448" font-weight="600">Battle</text><text x="580" y="82" fill="#cfc5b2">125 BPM</text><rect x="580" y="109" width="212" height="58" fill="#171626"/><rect x="580" y="173" width="212" height="58" fill="#171626"/><rect x="580" y="237" width="212" height="58" fill="#171626"/><rect x="580" y="301" width="212" height="58" fill="#171626"/><rect x="580" y="365" width="212" height="58" fill="#171626"/><rect x="580" y="429" width="212" height="58" fill="#171626"/><rect x="685.0" y="109" width="2" height="378" fill="#35334a"/><rect x="580.0" y="138.8" width="17.9" height="8.0" fill="#f6c448"/><rect x="599.9" y="138.8" width="4.6" height="8.0" fill="#f6c448"/><rect x="606.5" y="115.0" width="24.5" height="8.0" fill="#f6c448"/><rect x="633.0" y="138.8" width="17.9" height="8.0" fill="#f6c448"/><rect x="652.9" y="138.8" width="4.6" height="8.0" fill="#f6c448"/><rect x="659.5" y="153.0" width="24.5" height="8.0" fill="#f6c448"/><rect x="686.0" y="138.8" width="11.2" height="8.0" fill="#f6c448"/><rect x="699.2" y="129.2" width="11.2" height="8.0" fill="#f6c448"/><rect x="712.5" y="124.5" width="11.2" height="8.0" fill="#f6c448"/><rect x="725.8" y="129.2" width="11.2" height="8.0" fill="#f6c448"/><rect x="739.0" y="138.8" width="24.5" height="8.0" fill="#f6c448"/><rect x="599.9" y="202.8" width="17.9" height="8.0" fill="#7d7890"/><rect x="619.8" y="202.8" width="4.6" height="8.0" fill="#7d7890"/><rect x="626.4" y="179.0" width="24.5" height="8.0" fill="#7d7890"/><rect x="652.9" y="202.8" width="17.9" height="8.0" fill="#7d7890"/><rect x="672.8" y="202.8" width="4.6" height="8.0" fill="#7d7890"/><rect x="679.4" y="217.0" width="24.5" height="8.0" fill="#7d7890"/><rect x="705.9" y="202.8" width="11.2" height="8.0" fill="#7d7890"/><rect x="719.1" y="193.2" width="11.2" height="8.0" fill="#7d7890"/><rect x="732.4" y="188.5" width="11.2" height="8.0" fill="#7d7890"/><rect x="745.6" y="193.2" width="11.2" height="8.0" fill="#7d7890"/><rect x="758.9" y="202.8" width="24.5" height="8.0" fill="#7d7890"/><rect x="606.5" y="249.0" width="5.7" height="8.0" fill="#a9503c"/><rect x="659.5" y="249.0" width="5.7" height="8.0" fill="#a9503c"/><rect x="712.5" y="249.0" width="5.7" height="8.0" fill="#a9503c"/><rect x="765.5" y="249.0" width="5.7" height="8.0" fill="#a9503c"/><rect x="778.8" y="243.0" width="5.7" height="8.0" fill="#a9503c"/><rect x="606.5" y="345.0" width="5.7" height="8.0" fill="#a9503c"/><rect x="659.5" y="345.0" width="5.7" height="8.0" fill="#a9503c"/><rect x="712.5" y="345.0" width="5.7" height="8.0" fill="#a9503c"/><rect x="765.5" y="345.0" width="5.7" height="8.0" fill="#a9503c"/><rect x="778.8" y="307.0" width="5.7" height="8.0" fill="#a9503c"/><rect x="580.0" y="409.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="593.2" y="409.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="606.5" y="395.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="619.8" y="409.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="633.0" y="409.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="646.2" y="385.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="659.5" y="395.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="672.8" y="395.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="686.0" y="409.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="699.2" y="409.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="712.5" y="395.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="725.8" y="409.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="739.0" y="409.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="752.2" y="385.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="765.5" y="395.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="778.8" y="395.0" width="7.9" height="8.0" fill="#e0782c"/><rect x="580.0" y="438.0" width="4.6" height="43.0" fill="#a9503c"/><rect x="593.2" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="606.5" y="441.1" width="4.6" height="39.9" fill="#a9503c"/><rect x="619.8" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="633.0" y="438.0" width="4.6" height="43.0" fill="#a9503c"/><rect x="646.2" y="438.0" width="4.6" height="43.0" fill="#a9503c"/><rect x="659.5" y="441.1" width="4.6" height="39.9" fill="#a9503c"/><rect x="672.8" y="441.1" width="4.6" height="39.9" fill="#a9503c"/><rect x="679.4" y="441.1" width="4.6" height="39.9" fill="#a9503c"/><rect x="686.0" y="438.0" width="4.6" height="43.0" fill="#a9503c"/><rect x="699.2" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="712.5" y="441.1" width="4.6" height="39.9" fill="#a9503c"/><rect x="725.8" y="456.5" width="4.0" height="24.6" fill="#a9503c"/><rect x="739.0" y="438.0" width="4.6" height="43.0" fill="#a9503c"/><rect x="752.2" y="438.0" width="4.6" height="43.0" fill="#a9503c"/><rect x="765.5" y="441.1" width="4.6" height="39.9" fill="#a9503c"/><rect x="778.8" y="441.1" width="4.6" height="39.9" fill="#a9503c"/><rect x="785.4" y="441.1" width="4.6" height="39.9" fill="#a9503c"/><text x="803" y="42" fill="#f6c448" font-weight="600">Quiet</text><text x="803" y="82" fill="#cfc5b2">83 BPM</text><rect x="803" y="109" width="212" height="58" fill="#171626"/><rect x="803" y="173" width="212" height="58" fill="#171626"/><rect x="803" y="237" width="212" height="58" fill="#171626"/><rect x="803" y="301" width="212" height="58" fill="#171626"/><rect x="803" y="365" width="212" height="58" fill="#171626"/><rect x="803" y="429" width="212" height="58" fill="#171626"/><rect x="908.0" y="109" width="2" height="378" fill="#35334a"/><rect x="803.0" y="281.0" width="104.0" height="8.0" fill="#7d7890"/><rect x="909.0" y="281.0" width="104.0" height="8.0" fill="#7d7890"/><rect x="803.0" y="371.0" width="104.0" height="8.0" fill="#f6c448"/><rect x="909.0" y="371.0" width="104.0" height="8.0" fill="#f6c448"/><rect x="803.0" y="468.8" width="101.1" height="12.3" fill="#7d7890"/><rect x="16" y="517" width="24" height="24" fill="#7d7890"/><text x="52" y="540">Goes first</text><rect x="262" y="517" width="24" height="24" fill="#a9503c"/><text x="298" y="540">Goes second</text><rect x="536" y="517" width="24" height="24" fill="#e0782c"/><text x="572" y="540">Goes third</text><rect x="790" y="517" width="24" height="24" fill="#f6c448"/><text x="826" y="540">Always there</text></g></svg><!--/voices--><figcaption>The same two bars of the Ledger-Father’s march in each mood, drawn from the tune’s own file. Higher in a row is a higher note; for the drums, taller is louder. In the quiet, two of the voices hold one long note each and the drum’s noise turns into wind. The colours are for further down.</figcaption></figure>
+<figure class="clip"><figcaption><b>The march, through all four moods</b>Four bars of each. Tension comes in at 9 seconds, battle at 18, quiet at 26.</figcaption><audio controls preload="metadata" src="moods.mp3" aria-label="The march, through all four moods"></audio></figure>
+<p>Two things keep the joins from showing. A mood can only change at a bar line, however urgent the news. And almost nothing starts or stops dead: each part has a swell, from 0 to 16, which its volume is multiplied by. Over about a second the new parts come up as the old ones go down, or two seconds for the Widow, who doesn’t hurry.</p>
+<p>The speed is part of the mood too. The march goes at 107 beats a minute, 125 in battle and 83 in the quiet.</p>
+<figure class="code"><figcaption>A new row of the tune begins</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; Only a bar's first row looks at what the game wants. mood_set takes its speed and its bit.</span>
+<span class="c">; Clobbers AF, DE, HL. Keeps BC, IX.</span>
+<span class="l">music_row:</span>
+    ld a, (mus_row)             <span class="c">; the row in the bar</span>
+    or a
+    jr nz, .go
+    ld a, (mus_mood)            <span class="c">; the mood the game would like</span>
+    ld hl, mus_now              <span class="c">; the mood that's playing</span>
+    cp (hl)
+    call nz, mood_set
+    ld a, (mus_visit)           <span class="c">; whose land you're looking at</span>
+    ld hl, mus_land             <span class="c">; whose the lead is for now</span>
+    cp (hl)
+    ld (hl), a
+    ld a, 8                     <span class="c">; (neither LD touches the flags)</span>
+    call nz, music_snap         <span class="c">; the two leads change hands</span>
+<span class="l">.go:</span>
+    <span class="c">; ... then every part counts down its note, heard or not</span></code></pre></figure>
+
+<h2>Losing the band</h2>
+<p>The game remembers the most belief your god has had lately. Fall under three quarters of that and the theme loses its echo. Under a half, the chords and drums go. Under a quarter, the bass. The tune is always left, on its own, still pompous. If you recover, they come back, the bass first.</p>
+<p>It moves one step at a time, about two and a half seconds apart at the quickest, so even a disaster takes the players out one after another.</p>
+<figure class="clip"><figcaption><b>The march, as its god shrinks</b>Three bars whole, then a step down every three bars: at 7, 13 and 20 seconds.</figcaption><audio controls preload="metadata" src="shrinking.mp3" aria-label="The march, as its god shrinks"></audio></figure>
+<p>In the tune’s file that’s one number for each part: which step silences it. Here is the whole of it, mood and shrinking together, worked out for every part on every frame:</p>
+<figure class="code"><figcaption>How loud should this part be? Comments added</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; IX = a part. Returns A = 16 if it should be heard now, 0 if not.</span>
+<span class="c">; The caller moves the part's swell a step nearer to that, one frame in three in the march.</span>
+<span class="c">; Keeps BC, DE, IX. Clobbers F, HL.</span>
+<span class="l">music_target:</span>
+    ld a, (ix + MC_LAND)        <span class="c">; whose land it's heard over: 0 anyone's (see below)</span>
+    dec a
+    jp m, .land
+    ld hl, mus_land
+    cp (hl)
+    jr nz, .out
+<span class="l">.land:</span>
+    ld a, (mus_moodbit)         <span class="c">; 1 calm, 2 tension, 4 battle, 8 quiet</span>
+    and (ix + MC_MASK)          <span class="c">; the moods this part plays in</span>
+    ret z                       <span class="c">; not this one</span>
+    ld a, (ix + MC_DROP)        <span class="c">; the shrinking step that silences it, 1 to 3 (0: none does)</span>
+    dec a                       <span class="c">; (so "none" is 255)</span>
+    ld hl, mus_shrink
+    cp (hl)                     <span class="c">; no carry: your god hasn't shrunk that far</span>
+    ld a, 16                    <span class="c">; (LD leaves the carry alone)</span>
+    ret nc
+<span class="l">.out:</span>
+    xor a
+    ret</code></pre></figure>
+<h2>Over the border</h2>
+<p>Look at a rival’s land and their god takes over the tune. The chords, bass and drums underneath are still yours. Look home again and yours comes back.</p>
+<figure class="clip"><figcaption><b>The march, away from home</b>Four bars each: at home, then the Green Widow’s land at 9 seconds, the Deep Mother’s at 18 and the Hunger’s at 27.</figcaption><audio controls preload="metadata" src="visitors.mp3" aria-label="The march, away from home"></audio></figure>
+<p>The four themes don’t share a key, a speed or, in the Widow’s case, a number of beats in the bar. So a god’s motif is written as steps of the chord, the same way as the accompaniment, and the script works out the notes over each host’s own chords. That makes twelve leads from four motifs. Two notes are nailed down whatever the chord, because the tune isn’t itself without them: the Hunger’s semitone, and the Widow’s wrong one.</p>
+<p>All three visitors read along in silence, like every other part, so whoever you look in on is already at the right bar. They change at the bar line, but with no swell: fade in a motif and you lose the first notes, which are the ones you’d know it by.</p>
+<p>The game looks at the tile in the middle of the view three times a second. Two looks in a row have to agree, so a quick glance over the border changes nothing. Land you can reach is always yours, even if a rival can reach it too.</p>
+
+<h2>What decides the mood</h2>
+<p>About three times a second, the game looks for these, in this order:</p>
+<ul>
+<li><b>Battle:</b> somebody’s power is about to strike, anyone’s, or a village has just come over to you or left you.</li>
+<li><b>Tension:</b> a village of yours is losing its belief to somebody else’s shrine, or your faithful as a whole are dwindling.</li>
+<li><b>Quiet:</b> a minute with neither, and no sound effects either.</li>
+<li><b>Calm:</b> anything else.</li>
+</ul>
+<p>Battle, and tension over a village, are held for about 15 seconds after the cause has gone, or the music would twitch.</p>
+<p>That code reads the world and never writes to it. All it leaves behind is a byte each for the mood, the shrinking and whose land you’re looking at, and the player picks those up when it’s ready. The rule is there for a dull reason that has paid for itself many times: play the same moves on the same island and you must get the same game, to the last hut. It’s how we test everything, and how the pictures on this site are taken. We ran that test after adding the music, and the world came out the same.</p>
+<p>And if you leave the Hunger alone for long enough, it hums itself a lullaby.</p>
+<figure class="clip"><figcaption><b>The Hunger, left alone</b>A finger bone on a bowl, and something large, breathing. Turned up a little for the page.</figcaption><audio controls preload="metadata" src="lullaby.mp3" aria-label="The Hunger, left alone"></audio></figure>
+
+<h2>Six voices, and three left over</h2>
+<p>The Next has three AY sound chips of three voices each. The music has two of them. The third is for sound effects, which play on all three of its voices at once to be heard over a battle. So an effect never steals a note from the tune. The music just drops two steps in volume while one plays.</p>
+<p>The march has twelve parts of its own sharing those six voices. That works because they’re rarely wanted together: the calm bass and the battle bass are the same voice in different moods. During a change they can both want it for a second, and then the later one in the file wins.</p>
+
+<h2>Written in a text file</h2>
+<p>There’s no tracker. A tune is a text file, and a Python script turns it into bytes:</p>
+<figure class="code"><figcaption>Some of the Ledger-Father’s file, the tune cut short</figcaption><pre tabindex="0" aria-label="The tune format"><code>bar 16
+speed 7 7 6 9                       <span class="c"># frames a row: calm, tension, battle, quiet</span>
+swell 3                             <span class="c"># frames a step, 16 steps</span>
+inst T vib=18,2 11 14 15 14 13 12x12 11x20 9x40 7   <span class="c"># the herald's trumpet</span>
+inst o 11 12 11 10 9 8 6 4 2 0                      <span class="c"># bass oom</span>
+inst O 12 13 12 11 10 9x8 7x10 4 0                  <span class="c"># ... leaned on</span>
+
+chart D D C G D D C,G D | D G C G D Em C D | G D C G G D Em A
+
+ch 1b ctb @T a4/3 a4/1 d5/4 a4/3 a4/1 f#4/4 | a4/2 b4 c5 b4 a4/4 r | g4/3 g4/1 c5/4 g4/3 g4/1 e4/4 | d5/2 c5 b4 a4 g4/4 r | | ...
+echo 1c 1b 3 @t ctb drop=1
+pat 1a ctb drop=2 low=d4 @h r/4 3/2 r r/4 3/2 r | r/4 3/2 r r/4 3/2 5 |
+pat 2b ct drop=3 low=g1 @o 1/4 @O 5 @o 1 @O 5 |
+pat 2b b drop=3 low=g1 @o 1/2 1 5 1 1 8 5 5 |
+pat 2b q low=g2 @P 5/16 |</code></pre></figure>
+<ul>
+<li><code>ch</code> is a part written out in notes. <code>1b</code> is its chip and voice, <code>ctb</code> the moods it plays in, and <code>/4</code> how many rows a note lasts.</li>
+<li><code>chart</code> is the chords, one a bar.</li>
+<li><code>pat</code> is a bar or two of accompaniment, written as steps of whatever the chord is: 1 is its root, 3 its third, 5 its fifth. The oom-pah above is two bars long and does for all 24.</li>
+<li><code>drop</code> is the shrinking step that silences it. <code>echo</code> is another part’s notes again, a few rows late.</li>
+</ul>
+<p>A pattern costs one line, so another mood does too. That’s what made sixteen of them possible. The script also finds bars that repeat and stores them once. The whole march, with its four moods and three visitors, is 3,336 bytes instead of 5,108.</p>
+
+<h2>The part that went wrong</h2>
+<p>The last job in each pass of the main loop is <a href="../moving-the-earth/">redrawing the land</a> in whatever time is left before the frame ends. With the music in, that job began to overrun, seven to ten times in a test run. It was being careful, too. It worked out the time left and stopped when it was used up.</p>
+<p>The sum was wrong. The main loop waits with <code>halt</code>, then notes the raster line as the start of its frame. But <code>halt</code> only comes back when the interrupt has finished, and the interrupt now had a band in it. The loop started its stopwatch after the music, and believed it still had a whole frame to go.</p>
+<p>So the interrupt notes the line it came in at, and the loop counts from there:</p>
+<figure class="code"><figcaption>In the interrupt, before it plays anything</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; Clobbers AF, BC. The saved AF is taken back and the register selected again on the way out.</span>
+<span class="l">music_irq:</span>
+    ld bc, $243B
+    in a, (c)                   <span class="c">; whichever Next register the main code had selected</span>
+    push af
+    ld a, $1F                   <span class="c">; the raster line's low byte</span>
+    out (c), a
+    inc b
+    in a, (c)
+    ld (im_line), a             <span class="c">; the line we came in at</span>
+    <span class="c">; ... the effect, the music, and everything put back as it was</span></code></pre></figure>
+<figure class="code"><figcaption>The main loop, once a pass</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; Wait for the next frame and note when it began. Keeps everything.</span>
+<span class="l">frame_wait:</span>
+    halt                        <span class="c">; comes back after the interrupt, music and all</span>
+    push af
+    push bc
+    push de
+    push hl
+    ld a, (im_line)             <span class="c">; so take the interrupt's line, not the one the beam is on now</span>
+    ld l, a
+    ld h, 0
+    ld (pass_l0), hl            <span class="c">; where this pass began</span>
+    ld a, (frames)
+    ld (pass_f0), a
+    call frame_lines            <span class="c">; DE = the lines in a frame: 311, or 264 at 60 Hz</span>
+    ld (pass_lines), de
+    pop hl
+    pop de
+    pop bc
+    pop af
+    ret</code></pre></figure>
+<p>The late frames went back to what they were before there was any music.</p>
+
+<h2>If you try it</h2>
+<ul>
+<li><b>Put the register select back.</b> Port <code>$243B</code> chooses which Next register <code>$253B</code> reads. If your interrupt uses the pair and lands between the main code’s select and its read, the main code reads the wrong register. The select can be read back, so save it first and restore it last.</li>
+<li><b>Leave the right chip selected.</b> The effects expect the first one, so the music selects it again as it ends.</li>
+<li><b>Give the interrupt its own stack.</b> Our sprite sort walks a list with SP, and the player goes too deep for whatever happens to be there. It has 64 bytes to itself.</li>
+<li><b>60 Hz.</b> Miss out the music on one frame in six and it keeps its speed.</li>
+<li><b>One low byte is enough</b> for the interrupt’s line only because ours comes at about line 248. Move yours past 255 and you need both.</li>
+</ul>
+<div class="facts"><p><b>Checked in:</b> JNEXT. A recording of the title tune there has the same notes in the same places as the script’s version: compared by pitch, 0.91 alike when they’re lined up, and 0.28 when one is two bars out. A game left to itself for eight minutes went calm, quiet, tense and into battle, and lost all three steps of its band. All twelve rivals’ leads were played there, and every frame sent the sound chips the same numbers as the script did. Saving and restoring that register was tried in CSpect too, with a small test program. We’ve listened to the five tunes and kept them all. <b>Not yet on a real Next.</b></p></div>
+
+<div class="facts"><p><b>Yours to use.</b> The code on this page is under the MIT licence: copyright 2026 mikeynma, use it, change it, share it, keep this notice. The game itself, its music (the clips and the lines of tune above too), its art and its words are all rights reserved.</p></div>
+<p>Next: <a href="../moving-the-earth/">Moving the earth</a>, <a href="../view-box/">You are here</a>, <a href="../letters/">A hand of its own</a>, or <a href="../../">back to the game</a>.</p>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><p>Lay of the Land is a game in the making for the ZX Spectrum Next. <a href="https://mikeynma.github.io/">More games for the Next</a>.</p></div></footer>
+<dialog class="lightbox" aria-label="Picture">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-close" type="button" aria-label="Close" autofocus>&times;</button>
+</dialog>
+<script src="../../site.js"></script>
+</body>
+</html>
