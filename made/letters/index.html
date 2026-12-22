@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A hand of its own: how Lay of the Land was made</title>
+<meta name="description" content="Lay of the Land’s letters: a scribe’s hand drawn for one game, and how to light it from above on the ZX Spectrum Next’s tilemap for no extra memory. With the Z80N code.">
+<meta property="og:title" content="A hand of its own: how Lay of the Land was made">
+<meta property="og:description" content="Lay of the Land’s letters: a scribe’s hand drawn for one game, and how to light it from above on the ZX Spectrum Next’s tilemap for no extra memory. With the Z80N code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mikeynma.github.io/lay-of-the-land/made/letters/">
+<meta property="og:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://mikeynma.github.io/lay-of-the-land/made/letters/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta name="theme-color" content="#00001a">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/lay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/next/">&larr; All ZX Spectrum Next games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon-32.png" width="32" height="32" alt=""><span>Lay of the Land</span></a>
+    <nav aria-label="Pages"><a href="../../#play">The game</a><a href="../../#made">How it’s made</a><a href="../../#changes">News</a></nav>
+  </div>
+</header>
+<main id="main" class="article">
+<div class="wrap">
+<a class="back" href="../../#made">&lsaquo; How this was made</a>
+
+<h1>A hand of its own</h1>
+<p class="lead">For its first week this game used the same letters as seven of our others. They came with the template, nobody chose them, and it showed. So we threw them out and drew an alphabet for this game and no other.</p>
+
+<h2>Start from what the game is</h2>
+<p>A lay is a song, the long sort a bard sings about people who died. The game is cut out of earth and stone. That gave us two places to look: what a monk would write it down in, and what a mason would carve it with.</p>
+<p>We drew three alphabets, seven pixels by nine a letter, and tried each on the game’s own screens rather than in a neat row by itself. That’s where they stop being pretty and start being read.</p>
+<div class="wide"><a class="shot" href="../../shots/letters.png" data-caption="From the top: the old letters, the scribe’s, the runes, the stone slabs."><img src="../../shots/letters.png" width="960" height="567" loading="lazy" alt="The alphabet, the digits and a line of text in four pixel fonts: a thin typewriter face, a rounded medieval hand, angular runes, and heavy square letters"><span>From the top: the old letters, the scribe’s, the runes, the stone slabs.</span></a></div>
+<ul>
+<li><b>The runes</b> looked the best of the three until they had to say something. “HER GARDEN IS WELL FED” came out as “NER GARDEN”. Lovely on a signpost, hopeless in a hint.</li>
+<li><b>The slabs</b> were clear, and belonged on a spaceship.</li>
+<li><b>The scribe’s hand</b> won. It’s called uncial, it’s about sixteen hundred years old, and it only has one case, which suits a panel that shouts everything anyway.</li>
+</ul>
+
+<h2>Then make it worse at history</h2>
+<p>A real uncial D looks like a backwards 6. In a hint it looked like an A, so “DOWN” was “AOWN”. The N read as an H and the I as a J. All three have been put right, by which we mean wrong. If a player is trying to stop an island drowning, being legible beats being authentic.</p>
+<div class="wide"><a class="shot" href="../../shots/choose.png" data-caption="Four gods, in the finished hand."><img src="../../shots/choose.png" width="640" height="512" loading="lazy" alt="The screen where you choose a people: four cards, each with a picture of its town, its god's name and two lines about them, in rounded medieval letters shaded from light to dark"><span>The finished hand, at work.</span></a></div>
+
+<h2>Light it from above</h2>
+<p>The panel is on the tilemap, whose patterns are four bits a pixel. An ordinary font uses one colour of the sixteen, and the other fourteen sit there. So each letter gets three: pale for its top rows, the ink itself in the middle, dark at the foot. The light comes from the same side as it does on the hills, and the letters look cut and not printed.</p>
+<p>It takes no more memory, because the patterns were that size already, and no time in play, because they’re made once at the start. It does need two spare colours in each palette row.</p>
+<figure class="code"><figcaption>One row of a letter. The font itself is still one bit a pixel</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; One row of a letter into the tilemap's 4-bit patterns. A = its eight pixels,</span>
+<span class="c">; C = the row, counting down from 16 at the top, DE = where. Clobbers AF, BC, HL.</span>
+    ld h, a
+    ld a, c
+    ld l, PAPER ^ $AA       <span class="c">; from paper to ink, for two pixels at once: the lit ink,</span>
+    cp 11
+    jr nc, .pairs
+    ld l, PAPER ^ $99       <span class="c">; ... the ink itself,</span>
+    cp 8
+    jr nc, .pairs
+    ld l, PAPER ^ $BB       <span class="c">; ... or the shaded one</span>
+<span class="l">.pairs:</span>
+    ld b, 4                 <span class="c">; four bytes, two pixels each</span>
+<span class="l">.pair:</span>
+    ld c, PAPER             <span class="c">; $88: colour 8 twice</span>
+    sla h
+    jr nc, .right
+    ld a, l                 <span class="c">; the left pixel</span>
+    and $F0
+    xor c
+    ld c, a
+<span class="l">.right:</span>
+    sla h
+    jr nc, .put
+    ld a, l                 <span class="c">; the right one</span>
+    and $0F
+    xor c
+    ld c, a
+<span class="l">.put:</span>
+    ld a, c
+    ld (de), a
+    inc de
+    djnz .pair</code></pre></figure>
+<p>The exclusive-or is there so one byte, in L, can stand for “ink instead of paper” in either pixel. Mask off the half you don’t want and flip the rest.</p>
+
+<h2>If you try it</h2>
+<ul>
+<li><b>Two-pixel stems.</b> One pixel vanishes over a busy picture, and there’s nothing to shade.</li>
+<li><b>Test the pairs people mix up:</b> O and D, H and N, I and J and 1, S and 5. Use real lines from the game, at real size.</li>
+<li><b>Don’t forget the little digits.</b> Ours for mana were still thin after everything else had filled out.</li>
+<li><b>Watch for palette rows that aren’t text.</b> One of ours holds the small map’s greens and browns. Shade that and the forest goes gold.</li>
+</ul>
+<div class="facts"><p><b>Checked in:</b> JNEXT: the title, the questions, the panel and the world map. <b>Not yet in CSpect or on a real Next.</b></p></div>
+
+<div class="facts"><p><b>Yours to use.</b> The code on this page is under the MIT licence: copyright 2026 mikeynma, use it, change it, share it, keep this notice. The game itself, its art and its words are all rights reserved.</p></div>
+<p>Next: <a href="../moving-the-earth/">Moving the earth</a>, <a href="../view-box/">You are here</a>, or <a href="../../">back to the game</a>.</p>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><p>Lay of the Land is a game in the making for the ZX Spectrum Next. <a href="https://mikeynma.github.io/">More games for the Next</a>.</p></div></footer>
+<dialog class="lightbox" aria-label="Picture">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-close" type="button" aria-label="Close" autofocus>&times;</button>
+</dialog>
+<script src="../../site.js"></script>
+</body>
+</html>

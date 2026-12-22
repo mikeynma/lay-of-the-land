@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving the earth: how Lay of the Land was made</title>
+<meta name="description" content="A sloped isometric land on the ZX Spectrum Next: raising a corner redraws only the tiles that changed, in the background, and never where the beam is. With the Z80N code.">
+<meta property="og:title" content="Moving the earth: how Lay of the Land was made">
+<meta property="og:description" content="A sloped isometric land on the ZX Spectrum Next: raising a corner redraws only the tiles that changed, in the background, and never where the beam is. With the Z80N code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mikeynma.github.io/lay-of-the-land/made/moving-the-earth/">
+<meta property="og:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://mikeynma.github.io/lay-of-the-land/made/moving-the-earth/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta name="theme-color" content="#00001a">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/lay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/next/">&larr; All ZX Spectrum Next games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon-32.png" width="32" height="32" alt=""><span>Lay of the Land</span></a>
+    <nav aria-label="Pages"><a href="../../#play">The game</a><a href="../../#made">How it’s made</a><a href="../../#changes">News</a></nav>
+  </div>
+</header>
+<main id="main" class="article">
+<div class="wrap">
+<a class="back" href="../../#made">&lsaquo; How this was made</a>
+
+<h1>Moving the earth</h1>
+<p class="lead">The whole game is one verb: raise or lower the ground. Hold the button and hills come up under the pointer, with people walking about on them, and the picture neither pauses nor tears. Drawing the view from scratch takes well over three frames. So it doesn’t.</p>
+
+<div class="pair wide"><a class="shot" href="../../shots/shape-2.png" data-caption="Flat grass, with a shrine on it."><img src="../../shots/shape-2.png" width="640" height="512" loading="lazy" alt="A small stone shrine with a fire on top, on flat grass by the sea, seen from above at an angle"><span>Flat grass, with a shrine on it.</span></a><a class="shot" href="../../shots/shape-3.png" data-caption="The same field, twelve clicks later."><img src="../../shots/shape-3.png" width="640" height="512" loading="lazy" alt="The same shrine on top of a steep hill with rock round its top"><span>The same field, twelve clicks later.</span></a></div>
+
+<h2>A land that never folds</h2>
+<p>The island is a grid of 64 by 64 corners, each with a height from 0 to 7. A tile is the square between four of them, drawn as a diamond 32 pixels wide and 16 tall. A step up lifts a corner 8 pixels:</p>
+<ul>
+<li>across: 16 &times; (x &minus; y)</li>
+<li>down: 8 &times; (x + y) &minus; 8 &times; height</li>
+</ul>
+<p>Two rules make everything after this easy.</p>
+<p><b>Every corner stays within one step of its eight neighbours.</b> Raise one too far and it drags the rest up with it. So a tile’s corners are its lowest height plus nought or one each, and there are only 15 shapes of tile. Each comes in eight kinds of ground.</p>
+<p><b>A step is half the height of a tile, and no more.</b> At that height the steepest slope there can be is exactly edge-on to you. It never leans over what’s behind it. So nothing on the land hides anything else, every pixel of the view belongs to one tile only, and the tiles can be drawn in any order you like. Make the step 9 pixels and all of that goes.</p>
+<a class="shot" href="../../shots/shapes.png" data-caption="All 15 shapes, in grass. Some are very thin, but none is ever inside out."><img src="../../shots/shapes.png" width="1152" height="240" loading="lazy" alt="Two rows of green diamond tiles, each with different corners raised, from flat to steep"><span>All 15 shapes, in grass. Some are very thin, but none is ever inside out.</span></a>
+
+<h2>So an edit is only its own tiles</h2>
+<p>If tiles never overlap, a tile that hasn’t changed is still right, whatever happens next door. Raise a corner and the tiles that share it get new shapes, but between them they cover exactly the pixels they covered before. Draw those tiles alone and you have the same picture as drawing it all.</p>
+<figure class="diagram"><svg viewBox="0 0 1040 350" role="img" aria-label="Two pictures of the same five by five patch of land. In the second one corner is a step higher, and only the four tiles that share it are lit up."><polygon points="260,60 308,84 260,108 212,84" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="212,84 260,108 212,132 164,108" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="308,84 356,108 308,132 260,108" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="164,108 212,132 164,156 116,132" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="260,108 308,132 260,156 212,132" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="356,108 404,132 356,156 308,132" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="116,132 164,156 116,180 68,156" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="212,132 260,156 212,180 164,156" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="308,132 356,156 308,180 260,156" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="404,132 452,156 404,180 356,156" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="68,156 116,180 68,204 20,180" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="164,156 212,180 164,204 116,180" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="260,156 308,180 260,204 212,180" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="356,156 404,180 356,204 308,180" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="452,156 500,180 452,204 404,180" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="116,180 164,204 116,228 68,204" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="212,180 260,204 212,228 164,204" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="308,180 356,204 308,228 260,204" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="404,180 452,204 404,228 356,204" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="164,204 212,228 164,252 116,228" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="260,204 308,228 260,252 212,228" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="356,204 404,228 356,252 308,228" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="212,228 260,252 212,276 164,252" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="308,228 356,252 308,276 260,252" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="260,252 308,276 260,300 212,276" fill="#3f8020" stroke="#07070f" stroke-width="2"/><circle cx="260" cy="156" r="6" fill="#fff"/><polygon points="780,60 828,84 780,108 732,84" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="732,84 780,108 732,132 684,108" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="828,84 876,108 828,132 780,108" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="684,108 732,132 684,156 636,132" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="780,108 828,132 780,132 732,132" fill="#f6c448" stroke="#07070f" stroke-width="2"/><polygon points="876,108 924,132 876,156 828,132" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="636,132 684,156 636,180 588,156" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="732,132 780,132 732,180 684,156" fill="#f6c448" stroke="#07070f" stroke-width="2"/><polygon points="828,132 876,156 828,180 780,132" fill="#c08a22" stroke="#07070f" stroke-width="2"/><polygon points="924,132 972,156 924,180 876,156" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="588,156 636,180 588,204 540,180" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="684,156 732,180 684,204 636,180" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="780,132 828,180 780,204 732,180" fill="#c08a22" stroke="#07070f" stroke-width="2"/><polygon points="876,156 924,180 876,204 828,180" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="972,156 1020,180 972,204 924,180" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="636,180 684,204 636,228 588,204" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="732,180 780,204 732,228 684,204" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="828,180 876,204 828,228 780,204" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="924,180 972,204 924,228 876,204" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="684,204 732,228 684,252 636,228" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="780,204 828,228 780,252 732,228" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="876,204 924,228 876,252 828,228" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="732,228 780,252 732,276 684,252" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="828,228 876,252 828,276 780,252" fill="#3f8020" stroke="#07070f" stroke-width="2"/><polygon points="780,252 828,276 780,300 732,276" fill="#3f8020" stroke="#07070f" stroke-width="2"/><circle cx="780" cy="132" r="6" fill="#fff"/></svg><figcaption>One corner up: four tiles to draw, out of a view of a couple of hundred. If it drags its neighbours up too, nine corners are 16 tiles and 25 corners are 36.</figcaption></figure>
+<p>We didn’t start there. The first version redrew every tile that touched a rectangle round the change, clipped to it, and a four-corner raise cost 630,000 T-states: more than a frame, for one click.</p>
+<p>The far view is the same code assembled again for tiles half the size. The sums still work.</p>
+
+<h2>Drawing a tile, quickly</h2>
+<p>Layer 2 at 320&times;256 is laid out in columns: the high byte of an address is the column, the low byte the row. So a tile is 32 short runs of bytes going down, and the art is stored the same way, column after column with no gaps.</p>
+<p>You can do it from a table of where each run starts and how long it is, but reading the table takes about as long as the drawing. There are only 15 shapes, though, so a Python script writes out code for each one, a quarter of a tile (eight columns) at a time:</p>
+<figure class="code"><figcaption>One quarter of one shape, shortened in the middle</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; Shape 1 (its west corner a step up), columns 0 to 7. Written by a Python script: don't edit.</span>
+<span class="c">; HL = the tile's pixels, D = the column, IXL = the row of the tile's flat top.</span>
+<span class="c">; Clobbers AF, BC, E. Moves HL and D on.</span>
+<span class="l">ter_shape_1_0:</span>
+    ld a, ixl
+    add a, 0                <span class="c">; column 0 is empty: this shape comes to a point here</span>
+    ld e, a
+    inc d
+    ldi                     <span class="c">; column 1: one pixel</span>
+    inc d
+    dec e                   <span class="c">; back up to the top of column 2</span>
+    ldi
+    ldi                     <span class="c">; two</span>
+    inc d
+    dec e
+    dec e
+    ldi
+    ldi
+    ldi                     <span class="c">; three, and so on</span>
+    <span class="c">; ...</span>
+    inc d                   <span class="c">; column 7</span>
+    ld a, e                 <span class="c">; from four rows up, an add is quicker than all those decs</span>
+    add a, 250
+    ld e, a
+    ldi
+    ldi
+    ldi
+    ldi
+    ldi
+    ldi
+    ldi
+    inc d                   <span class="c">; ready for the next quarter</span>
+    ret                     <span class="c">; into it</span></code></pre></figure>
+<p>That took a full view of 320&times;192 from 5.4 million T-states to 2.8 million. Quarters, not whole tiles, because the view scrolls sideways and a tile is often half off the edge.</p>
+<p>To draw several quarters in a row, push their addresses and return. Each one’s <code>ret</code> is a jump into the next:</p>
+<figure class="code"><figcaption>Chaining the quarters</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; Draw quarters B to C of a tile, left to right. The shape's code is paged in, and</span>
+<span class="c">; HL = the table's entry for quarter C (a word a quarter).</span>
+<span class="c">; IXH = quarter B's first column, IXL = the flat top's row. Clobbers AF, BC, DE, HL.</span>
+<span class="l">launch:</span>
+    ld a, c
+<span class="l">.chain:</span>
+    ld e, (hl)              <span class="c">; push the quarters' addresses, the last one first</span>
+    inc hl
+    ld d, (hl)
+    push de
+    cp b
+    jr z, .run
+    dec hl                  <span class="c">; back to the entry before</span>
+    dec hl
+    dec hl
+    dec a
+    jr .chain
+<span class="l">.run:</span>
+    ld d, ixh
+    ld hl, (td_data)        <span class="c">; the pixels</span>
+    ret                     <span class="c">; "return" into quarter B; its RET goes into the next</span></code></pre></figure>
+
+<h2>In the time left over</h2>
+<p>An edit doesn’t draw. It changes the heights, notes which tiles they touch, and gets on with the frame. The last job in every pass of the main loop is the patch: look at the raster line, work out how many lines are left before the frame ends, keep six back, and draw tiles until they’re used up. Whatever is left waits for the next frame.</p>
+<p>If you’re still holding the button, new edits collect in one more box, which starts when this one is done. Without that, a held button would keep starting the job again and never finish it.</p>
+
+<h2>Keeping away from the beam</h2>
+<p>There’s one copy of the screen, and the TV is reading it while we write. Change a tile while the beam is part of the way down it and you get half an old tile over half a new one, for a frame. It’s a small thing, and you see every one.</p>
+<p>There’s no need to wait for the border. A tile is only 24 rows tall at most, and the beam can only be in one place:</p>
+<figure class="diagram"><svg viewBox="0 0 1040 420" role="img" aria-label="The screen with the beam part of the way down. A tile above the beam is safe to draw. A tile the beam is crossing, and one just below it, are put off. A tile a long way below is safe."><rect x="20" y="20" width="1000" height="380" fill="#10160e"/><rect x="20" y="20" width="1000" height="150" fill="#1d2c18"/><polygon points="150,60 198,96 150,132 102,96" fill="#4be04b" stroke="#07070f" stroke-width="2"/><polygon points="400,134 448,170 400,206 352,170" fill="#ff5a3c" stroke="#07070f" stroke-width="2"/><polygon points="650,196 698,232 650,268 602,232" fill="#ff5a3c" stroke="#07070f" stroke-width="2"/><polygon points="900,314 948,350 900,386 852,350" fill="#4be04b" stroke="#07070f" stroke-width="2"/><rect x="20" y="168" width="1000" height="5" fill="#fff"/><rect x="20" y="173" width="1000" height="62" fill="#fff" opacity="0.13"/><g font-family="Geist, system-ui, sans-serif" font-size="32" fill="#f4efe2"><text x="215" y="104">Beam gone by: draw</text><text x="462" y="160">In it: wait</text><text x="712" y="226">Too close: wait</text><text x="590" y="361">Miles off: draw</text></g></svg><figcaption>The white line is the beam. The pale band is how far it will get while we draw one tile.</figcaption></figure>
+<p>A tile that has to wait goes on a list of eight, and those get tried first next time. The check itself, run before every tile:</p>
+<figure class="code"><figcaption>Is it safe to draw this tile now?</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; Carry if the beam would show any of this tile's rows while it's being drawn.</span>
+<span class="c">; D = the lines the drawing should take. L = the lines gone since scr_line0, a raster line read</span>
+<span class="c">; earlier in the frame. IXL = the row in Layer 2 of the tile's flat top.</span>
+<span class="c">; Keeps BC, DE, IX. Clobbers AF, HL.</span>
+<span class="l">pd_beam:</span>
+    push de
+    ld a, l
+    ld hl, (scr_line0)
+    add hl, a               <span class="c">; HL = the raster line now</span>
+    ld de, 32               <span class="c">; line 0 is screen row 32: a 320x256 screen starts 32 rows</span>
+    add hl, de              <span class="c">; above the old 256x192 one, in the last 32 lines of a frame</span>
+    ld de, (scr_frame)      <span class="c">; the lines in a frame (311, or 264 at 60 Hz)</span>
+    or a
+    sbc hl, de
+    jr nc, .wrapped
+    add hl, de
+<span class="l">.wrapped:</span>
+    pop de
+    ld a, h
+    or a
+    ret nz                  <span class="c">; off the bottom of the screen (no carry)</span>
+    ld a, l
+    cp VIEW_H
+    ret nc                  <span class="c">; below the view: nothing of it shows till the next frame</span>
+    ld h, a                 <span class="c">; H = the beam's row</span>
+    ld a, (pd_ybase)        <span class="c">; the scroll in force this frame, plus the 8 rows a tile can stand up</span>
+    neg
+    add a, ixl
+    ld l, a                 <span class="c">; L = the tile's top row on the screen</span>
+    ld a, h
+    sub l
+    cp 24
+    ret c                   <span class="c">; the beam is in the tile's 24 rows</span>
+    ld a, l
+    sub h
+    ld l, a                 <span class="c">; L = rows from the beam down to the tile</span>
+    ld a, VIEW_H - 1
+    sub h
+    ld h, a                 <span class="c">; H = rows of view left under the beam</span>
+    ld a, d
+    inc a                   <span class="c">; the rows it will cover while we draw, and one to spare</span>
+    cp h
+    jr c, .far_enough
+    ld a, h
+<span class="l">.far_enough:</span>
+    cp l
+    ccf                     <span class="c">; carry if it gets there first</span>
+    ret</code></pre></figure>
+
+<h2>Does it work?</h2>
+<p>A test build looks again after each tile is drawn, using the lines it really took. Of 8,264 tiles, 1,215 were put off and none was caught by the beam. Then we took the check out, to be sure the test could fail: 897 out of 8,308 were torn.</p>
+<p>Another test build makes 200 random edits, in and around the view, and compares the picture with one drawn from scratch. Not a pixel differs, at 50 Hz or at 60.</p>
+<p>At 50 Hz, raising one corner or nine is finished in the frame you click. Twenty-five corners take one frame more. Before all this, that last one held the game up for a frame every time.</p>
+
+<h2>If you try it</h2>
+<ul>
+<li><b>Row 255.</b> We use the whole of Layer 2 as a ring and scroll round it, so a tile can start at the bottom and end at the top. <code>ldi</code> carries out of E into D there, and the rest of the run lands in the next column. Tiles that cross take a slower path that splits each run in two.</li>
+<li><b><code>ldi</code> counts BC down.</b> Don’t keep anything in it.</li>
+<li><b>Which scroll?</b> The beam check needs the scroll the screen is showing now, not the one you’ve just worked out for the next frame. Our interrupt saves what it writes.</li>
+<li><b>Anything standing on the land</b> does overlap what’s behind it. Homes are drawn again over any tile that’s redrawn under them. The walkers are sprites, so they look after themselves.</li>
+<li><b>Page in the code.</b> It’s far too big to keep in view, so each shape’s page is switched in just before it’s used.</li>
+</ul>
+<div class="facts"><p><b>Checked in:</b> JNEXT, at 50 and 60 Hz, which is where all the numbers come from. CSpect, by eye: no tearing or flashing, and scrolling is fine. An early build ran in MAME as a 1MB Next. <b>Not yet on a real Next.</b> HDMI times its lines differently, so that’s the one to watch.</p></div>
+
+<div class="facts"><p><b>Yours to use.</b> The code on this page is under the MIT licence: copyright 2026 mikeynma, use it, change it, share it, keep this notice. The game itself, its art and its words are all rights reserved.</p></div>
+<p>Next: <a href="../view-box/">You are here</a>, <a href="../letters/">A hand of its own</a>, or <a href="../../">back to the game</a>.</p>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><p>Lay of the Land is a game in the making for the ZX Spectrum Next. <a href="https://mikeynma.github.io/">More games for the Next</a>.</p></div></footer>
+<dialog class="lightbox" aria-label="Picture">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-close" type="button" aria-label="Close" autofocus>&times;</button>
+</dialog>
+<script src="../../site.js"></script>
+</body>
+</html>

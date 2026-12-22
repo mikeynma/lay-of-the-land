@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lay of the Land: a god game for the ZX Spectrum Next</title>
+<meta name="description" content="Be the god of the humans, elves, dwarves or orcs on an island with three others. Raise and sink the land, build shrines on the high ground, and be the last god anyone believes in. Coming to the ZX Spectrum Next.">
+<meta property="og:title" content="Lay of the Land">
+<meta property="og:description" content="Move the earth. Be believed in. A god game for the ZX Spectrum Next: four gods, one island, and the ground is up to you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mikeynma.github.io/lay-of-the-land/">
+<meta property="og:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lay of the Land: a cut-away block of green country with a volcano, forest, lake and villages, hanging in the dark, a beam of light falling on it">
+<link rel="canonical" href="https://mikeynma.github.io/lay-of-the-land/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta name="theme-color" content="#00001a">
+<link rel="icon" href="favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/lay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/next/">&larr; All ZX Spectrum Next games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main" aria-label="Lay of the Land, top of the page"><img src="favicon-32.png" width="32" height="32" alt=""><span>Lay of the Land</span></a>
+    <nav aria-label="Sections">
+      <a href="#play">The game</a><a href="#gods">The gods</a><a href="#screens">Screens</a><a href="#how">How to play</a><a href="#made">How it’s made</a><a href="#changes">News</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <img class="keyart" src="keyart.webp" width="1280" height="1024" alt="A square block of country cut out of the world and hung in the dark: a volcano and a snowy peak, elves in a pine forest, a human village by a lake, a dwarf hall in the rock, orc tents in a swamp, and a beam of light falling on the grass">
+  <div class="wrap hero-text">
+    <h1><!--logo--><img class="logo" src="logo.png" width="1201" height="174" alt="Lay of the Land"><!--/logo--></h1>
+    <p class="lead">Move the earth. Be&nbsp;believed&nbsp;in.</p>
+    <p>A god game for the ZX Spectrum Next. Four gods share one island. You raise the land and sink it, your people build on whatever you leave them, and the last god with a believer wins.</p>
+    <p class="actions"><a class="btn" href="#play">Watch it played</a><a class="btn ghost" href="#how">How to play</a></p>
+    <p class="soon">In the making. Not out yet.</p>
+  </div>
+  <p class="artnote wrap">The picture the game’s look is drawn from. The game itself is just below.</p>
+</section>
+
+<section id="play" class="layer grass">
+  <div class="wrap">
+    <h2>A god’s day’s work</h2>
+    <div class="played">
+      <figure class="video">
+        <video src="gameplay.mp4" poster="gameplay.jpg" width="640" height="512" autoplay muted loop playsinline controls preload="metadata" aria-label="A few moments of play with no sound: a snow-topped volcano among human huts is levelled and people build where its sides were; a dwarf shrine goes up on flat land and the ground is raised under it into a rocky hill; the Deep Mother's Undermine drops an elf village two steps, homes and all; then the view pulls out to the far view and the world map"></video>
+        <figcaption>The game as it is now: a volcano gets flattened for housing, a shrine gets a hill, some elves get a hole, and the view pulls out to the whole island.</figcaption>
+      </figure>
+      <ol class="day">
+        <li><b>Shape the land.</b> Raise it, sink it, or hold L and drag to make it flat. It costs mana, and it only works near your own people. You’re a god, not a contractor.</li>
+        <li><b>Let them settle.</b> Your people wander off and build wherever it’s flat. Huts grow into houses, halls and keeps, faster on the ground their kind likes.</li>
+        <li><b>Collect.</b> A village that believes in you pays mana. One that has stopped believing doesn’t.</li>
+        <li><b>Build shrines, high up.</b> A shrine leans on every village in its reach. The higher it stands, the harder it leans. When a village’s belief runs out, it changes gods.</li>
+        <li><b>Be the last one.</b> A god nobody believes in is gone. There are three others, and they’ve read this list too.</li>
+      </ol>
+    </div>
+    <div class="strip">
+      <figure><a class="shot" href="shots/shape-1.png" data-caption="A flat field beside some dwarf homes. Going spare."><img src="shots/shape-1.png" width="640" height="512" loading="lazy" alt="A wide flat field by the sea, seen from above at an angle, with stone dwarf homes and yellow flags in the forest beside it"></a><figcaption>A flat field, going spare.</figcaption></figure>
+      <figure><a class="shot" href="shots/shape-2.png" data-caption="A shrine on it. The panel gives its might: three."><img src="shots/shape-2.png" width="640" height="512" loading="lazy" alt="The same place with a dwarf shrine, a stepped altar with a fire on top, built on the flat field"></a><figcaption>A shrine. It has a modest view.</figcaption></figure>
+      <figure><a class="shot" href="shots/shape-3.png" data-caption="The four corners under the shrine raised three steps each, and the land about them pulled up too. It has rock round its top now."><img src="shots/shape-3.png" width="640" height="512" loading="lazy" alt="The same shrine now on top of a steep hill with rock round its top, more homes below it"></a><figcaption>Twelve clicks later, it hasn’t.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!--download--><!--/download-->
+
+<section id="gods" class="layer soil">
+  <div class="wrap">
+    <h2>Pick a god</h2>
+    <p class="sub">You play one. The other three are played by the Next, and wake up one after another in the first ten minutes. Each has a people, a favourite kind of ground, and one power nobody else gets.</p>
+    <div class="gods">
+      <article class="god ledger">
+        <a class="shot view" href="shots/humans.png" data-caption="Thatched huts, red-roofed halls and grey keeps under the Ledger-Father’s blue flags. Two of them have moved in on the volcano."><img src="shots/humans.png" width="640" height="512" loading="lazy" alt="Thatched huts, red-roofed halls and grey stone keeps with blue flags on green land by a lake, with the snowy side of a volcano at the right"></a>
+        <h3>The Ledger-Father</h3>
+        <p class="says">“Every soul counts. I should know. I count them.”</p>
+        <dl>
+          <div><dt>People</dt><dd>Humans. They like open grass, not too high.</dd></div>
+          <div><dt>Power</dt><dd><b>Writ of Muster.</b> Every house you own sends somebody to your banner at once. It isn’t a request.</dd></div>
+        </dl>
+      </article>
+      <article class="god widow">
+        <a class="shot view" href="shots/elves.png" data-caption="An elf town on the coast, under the Green Widow’s flags."><img src="shots/elves.png" width="640" height="512" loading="lazy" alt="Pale domed elf towers with green flags in loose rows on bright grass, a beach and the sea behind them"></a>
+        <h3>The Green Widow</h3>
+        <p class="says">“Everything grows back. My husbands were the exception.”</p>
+        <dl>
+          <div><dt>People</dt><dd>Elves. They like forest.</dd></div>
+          <div><dt>Power</dt><dd><b>Overgrowth.</b> Forest swallows a patch of land. For half a minute no other god can shape it, and their people wander about in it, lost.</dd></div>
+        </dl>
+      </article>
+      <article class="god deep">
+        <a class="shot view" href="shots/dwarves.png" data-caption="Dwarf homes, halls and keeps under the Deep Mother’s yellow flags, and a few elves passing through."><img src="shots/dwarves.png" width="640" height="512" loading="lazy" alt="Squat stone dwarf halls and keeps with lit windows and yellow flags, crowded on grass and dark forest"></a>
+        <h3>The Deep Mother</h3>
+        <p class="says">“Do mind the step. There wasn’t one a moment ago.”</p>
+        <dl>
+          <div><dt>People</dt><dd>Dwarves. They’ll live on anything, if it’s high enough.</dd></div>
+          <div><dt>Power</dt><dd><b>Undermine.</b> The ground shakes for two seconds, then drops two steps, along with whoever lived there.</dd></div>
+        </dl>
+      </article>
+      <article class="god hunger">
+        <a class="shot view" href="shots/orcs.png" data-caption="Orc tents and stockades with the Hunger’s red flags, and three humans who should probably leave."><img src="shots/orcs.png" width="640" height="512" loading="lazy" alt="Brown orc tents and spiked wooden towers with red flags on low grass between a dark forest and a swamp, three human walkers among them"></a>
+        <h3>The Hunger</h3>
+        <p class="says">“I love my people. With a little salt.”</p>
+        <dl>
+          <div><dt>People</dt><dd>Orcs. They like it low: sand, and the grass just above it.</dd></div>
+          <div><dt>Power</dt><dd><b>Red Harvest.</b> Eat your own followers for mana, eight a head. The survivors have doubts.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="layer clay">
+  <div class="wrap">
+    <h2>Screens</h2>
+    <p class="sub">All from the game as it runs today. The buildings and people are stand-ins until the proper art is done.</p>
+    <div class="gallery"><!--title-shot-->
+    <a class="shot" href="shots/title.png" data-caption="The title screen."><img src="shots/title.png" width="640" height="512" loading="lazy" alt="The game's title screen, with its logo over the cut-away land"><span>The title screen.</span></a>
+    <a class="shot" href="shots/choose.png" data-caption="Four gods, one island."><img src="shots/choose.png" width="640" height="512" loading="lazy" alt="The screen where you pick a god and its people"><span>Four gods. Pick one.</span></a><!--/title-shot-->
+    <a class="shot" href="shots/power-before.png" data-caption="Before. An elf village on the dwarves’ border. The pointer is on a house of eight."><img src="shots/power-before.png" width="640" height="512" loading="lazy" alt="Pale elf towers all over a forest slope beside a volcano, two dwarf halls behind them, the pointer on an elf house"><span>Before. The panel says who lives under the pointer.</span></a>
+    <a class="shot" href="shots/power.png" data-caption="After Undermine. Two elves have come back to see where the village went."><img src="shots/power.png" width="640" height="512" loading="lazy" alt="The same place with a wide empty dip of dark forest where the middle of the village was"><span>After Undermine. Nobody lives there now.</span></a>
+    <a class="shot" href="shots/far.png" data-caption="The far view: four times the land, for planning."><img src="shots/far.png" width="640" height="512" loading="lazy" alt="The island from further out: lakes, swamp, a volcano with lava and snow, and dozens of tiny houses and people"><span>The far view: four times the land.</span></a>
+    <a class="shot" href="shots/map.png" data-caption="The world map. Each god’s homes are in its colour, and so is the ground its shrines reach."><img src="shots/map.png" width="640" height="512" loading="lazy" alt="The whole island as a diamond in a blue sea, dotted with homes in blue, yellow and red, parts of it shaded in a god's colour"><span>The world map, and who has got what.</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="layer stone">
+  <div class="wrap">
+    <h2>How to play</h2>
+    <div class="howto">
+      <div class="keys">
+        <table>
+          <caption>Mouse and keys</caption>
+          <thead><tr><th scope="col">To</th><th scope="col">Mouse</th><th scope="col">Key</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Raise the land</th><td>Left button</td><td><kbd>SPACE</kbd></td></tr>
+            <tr><th scope="row">Lower it</th><td>Right button</td><td><kbd>M</kbd></td></tr>
+            <tr><th scope="row">Make it flat</th><td></td><td>Hold <kbd>L</kbd> and drag</td></tr>
+            <tr><th scope="row">Look there</th><td>Middle button, or click the small map</td><td><kbd>ENTER</kbd></td></tr>
+            <tr><th scope="row">Scroll</th><td>Push against the view’s edge</td><td><kbd>Q</kbd> <kbd>A</kbd> <kbd>O</kbd> <kbd>P</kbd> or the cursor keys</td></tr>
+            <tr><th scope="row">Zoom out, in</th><td>Wheel</td><td><kbd>X</kbd>, <kbd>C</kbd></td></tr>
+            <tr><th scope="row">World map</th><td>Wheel, all the way out</td><td><kbd>W</kbd></td></tr>
+            <tr><th scope="row">Shrine</th><td>Its button, then flat land</td><td><kbd>H</kbd></td></tr>
+            <tr><th scope="row">Banner, up or down</th><td>Its button, then the land</td><td><kbd>B</kbd></td></tr>
+            <tr><th scope="row">Your power</th><td>Its button, then the land</td><td><kbd>G</kbd>, then click</td></tr>
+            <tr><th scope="row">Pause</th><td></td><td><kbd>0</kbd></td></tr>
+            <tr><th scope="row">Speed</th><td></td><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td></tr>
+          </tbody>
+        </table>
+        <p class="small">2 and 3 run extra turns when there’s time for them. On a crowded island there often isn’t.</p>
+      </div>
+      <div class="tips">
+        <h3>For a new god</h3>
+        <ul>
+          <li>Pick <i>My first time</i> after the title and the game teaches you as you go, starting with one hut and no neighbours.</li>
+          <li>Start by a home of yours. Out in the wilds the pointer turns into a “no” sign, because nobody there has heard of you.</li>
+          <li>Flat ground grows homes. Every slope beside a village is a house it can’t build, so hold <kbd>L</kbd> and drag: it all goes to the height you started on. A village you drag over rides along with its ground. Its neighbours may not be so lucky.</li>
+          <li>Point at anything and the panel tells you what it is, whose it is and how much it believes.</li>
+          <li>Your first shrine costs 100 mana and each one after costs 100 more. Eight is the most.</li>
+          <li>Raise the ground under a shrine and it presses harder. Sink a rival’s by one corner and it’s rubble.</li>
+          <li>Keep at least one shrine standing. After the first two minutes, a god without one starts to fade. If the panel says <i>My faithful dwindle</i>, it means you.</li>
+          <li>Sinking your own village, or drowning your own people, gives the rest of them doubts. Quite right too.</li>
+          <li>Water and lava kill anyone who walks into them. That goes for everybody’s people.</li>
+        </ul>
+      </div>
+      <div class="needs">
+        <h3>What it needs</h3>
+        <ul>
+          <li>Any ZX Spectrum Next, 1MB or 2MB, with core 3.0.6 or later.</li>
+          <li><b>A mouse.</b> Nothing else moves the pointer.</li>
+          <li>50 or 60 Hz: the game runs at the same speed on both.</li>
+        </ul>
+        <p class="small">So far it has been tried in emulators only, not yet on a real Next. There are sound effects, and a theme for each god (<kbd>T</kbd> turns it down, then off).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="made" class="layer deep">
+  <div class="wrap">
+    <h2>How this was made</h2>
+    <p class="sub">Three bits of the game, taken apart for anyone who writes for the Next. The code shown is MIT: help yourself.</p>
+    <div class="reads">
+      <a class="read" href="made/moving-the-earth/"><img src="shots/shape-3.png" width="640" height="512" loading="lazy" alt=""><span><b>Moving the earth</b>A sloped isometric land where raising a corner redraws only the tiles that changed, and never while the beam is on them.</span></a>
+      <a class="read" href="made/view-box/"><img src="shots/far.png" width="640" height="512" loading="lazy" alt=""><span><b>You are here</b>The box that shows your view on the small map: four mirrored sprites, two shifts, and nothing to redraw.</span></a>
+      <a class="read" href="made/letters/"><img src="shots/choose.png" width="640" height="512" loading="lazy" alt=""><span><b>A hand of its own</b>Why we threw out the letters we had, drew three alphabets, and spoiled the winner’s history on purpose.</span></a>
+    </div>
+
+    <h2 id="plans">Still to come</h2>
+    <p class="sub">Plans, not promises. None of this is in the game yet.</p>
+    <ul class="plans">
+      <li><b>Proper art</b> in place of the stand-ins.</li>
+      <li><b>A champion</b>, the one follower who does go where you send them.</li>
+      <li><b>Treaties</b> with the other gods, and the consequences of breaking them.</li>
+      <li><b>A spellbook</b>, filled a page at a time from shrines and ruins.</li>
+      <li><b>Lairs and wild things</b> that were here before any of you.</li>
+      <li><b>A campaign</b> across a string of lands, beside the single-island game.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="changes" class="layer lava">
+  <div class="wrap">
+    <h2>News</h2>
+    <div class="log">
+      <!--new-->
+      <article>
+        <h3><time datetime="2026-12-22">22 December 2026</time></h3>
+        <ul>
+          <li><b>A first game that shows you how:</b> you, one hut, and one thing to do at a time. The shrine, the banner and your power each turn up when you need them, and the first rival waits until you’re ready. Played before? Say so after the title and get the whole island at once.</li>
+          <li><b>Music:</b> a bard’s lay for the title, and a theme for each god: a march that is short of breath, a waltz with a few wrong notes, a work song from down the mine, and drums with some howling.</li>
+          <li><b>It follows the game.</b> It tenses when a rival leans on your villages, thins to wind when nothing is happening, and loses its players one by one as your believers leave. <kbd>T</kbd> turns it down, then off.</li>
+        </ul>
+      </article>
+      <article>
+        <h3><time datetime="2026-12-21">21 December 2026</time></h3>
+        <ul>
+          <li><b>Hold L to level the land.</b> Drag, and the ground goes flat behind the pointer. Volcanoes included.</li>
+          <li><b>A kinder start:</b> you begin with a home, the view opens on it, and for two minutes no rival can settle in your reach.</li>
+          <li><b>The game tells you when you’re losing,</b> and when your power is ready.</li>
+          <li><b>A title screen,</b> and a proper introduction to each of the four gods.</li>
+          <li><b>Letters of its own,</b> in a scribe’s hand, and a god’s hand to point with.</li>
+          <li><b>Shrines that look like shrines:</b> a gold dome, a moonstone, an altar fire and a burning skull.</li>
+          <li><b>This page,</b> with the first pictures and video of the game. There’s nothing to download yet.</li>
+          <li><b>A first game you can follow:</b> a how-to-play screen, hints for the first few minutes, and a panel that names whatever you point at.</li>
+          <li><b>All four gods on one island.</b> One rival is up when you start. The others wake at five and ten minutes.</li>
+          <li><b>A power each:</b> Writ of Muster, Overgrowth, Undermine and Red Harvest.</li>
+          <li><b>Pause and three speeds,</b> a far view, a world map, and a box on the small map that shows where you’re looking.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Lay of the Land is a game in the making for the ZX Spectrum Next, written from scratch in Z80 assembly. Made in the UK. <a href="https://mikeynma.github.io/">More games for the Next</a>.</p>
+    <p class="small">Our own game, with its own gods, land and jokes, out of love for the god games of the 16-bit days. Game, art and text: all rights reserved. Code shown in the articles: MIT. Headings are in the game’s own letters; text is in Vollkorn, by Friedrich Althausen, under the SIL Open Font License.</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Picture">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-close" type="button" aria-label="Close" autofocus>&times;</button>
+</dialog>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You are here: how Lay of the Land was made</title>
+<meta name="description" content="The box that shows your view on the small map in Lay of the Land: one 16x16 pattern, four mirrored sprites and two shifts, on the ZX Spectrum Next. With the Z80N code.">
+<meta property="og:title" content="You are here: how Lay of the Land was made">
+<meta property="og:description" content="The box that shows your view on the small map in Lay of the Land: one 16x16 pattern, four mirrored sprites and two shifts, on the ZX Spectrum Next. With the Z80N code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mikeynma.github.io/lay-of-the-land/made/view-box/">
+<meta property="og:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://mikeynma.github.io/lay-of-the-land/made/view-box/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta name="theme-color" content="#00001a">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/lay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/next/">&larr; All ZX Spectrum Next games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon-32.png" width="32" height="32" alt=""><span>Lay of the Land</span></a>
+    <nav aria-label="Pages"><a href="../../#play">The game</a><a href="../../#made">How it’s made</a><a href="../../#changes">News</a></nav>
+  </div>
+</header>
+<main id="main" class="article">
+<div class="wrap">
+<a class="back" href="../../#made">&lsaquo; How this was made</a>
+
+<h1>You are here</h1>
+<p class="lead">The small map in the corner has a white box on it, showing the part of the island you’re looking at. It follows you as you scroll and doubles in size when you zoom out. It costs half a raster line a frame, and the map under it is never touched.</p>
+
+<div class="pair wide"><a class="shot" href="../../shots/minimap-main.png" data-caption="The main view: a closed box, 18 by 12."><img src="../../shots/minimap-main.png" width="640" height="320" loading="lazy" alt="The small map: a green island in a blue diamond of sea, with a small closed white box on it"><span>The main view: a closed box, 18 by 12.</span></a><a class="shot" href="../../shots/minimap-far.png" data-caption="The far view: 36 by 24, with a gap top and bottom."><img src="../../shots/minimap-far.png" width="640" height="320" loading="lazy" alt="The same map with a white box twice the size, open for a few pixels in the middle of its top and bottom"><span>The far view: 36 by 24, with a gap top and bottom.</span></a></div>
+
+<h2>The map is the view, only smaller</h2>
+<p>This works because of how the map was drawn in the first place. A corner of the land at (x, y) is here in the world:</p>
+<ul><li>across: 16 &times; (x &minus; y)</li><li>down: 8 &times; (x + y)</li></ul>
+<p>and here on the map:</p>
+<ul><li>across: 64 + x &minus; y</li><li>down: (x + y) &divide; 2</li></ul>
+<p>That’s the same picture at exactly one sixteenth the size. So the view, 288 by 192, is always a box 18 by 12 on the map, and its top left corner is the camera’s position shifted right four times. In the far view everything is half the size, so it’s three shifts, and a box of 36 by 24.</p>
+<p>If you’re drawing a map of your own, pick a scale that’s a power of two. You get this for nothing.</p>
+
+<h2>One corner, four times</h2>
+<p>We could draw the box into the map, but then we’d have to put the map back every time it moved. Sprites don’t have that problem. The box is four of them, all using one pattern: a line along the top, and a line part of the way down the left. The sprite hardware will mirror a pattern in X, in Y or both, so that’s all four corners.</p>
+<figure class="diagram"><svg viewBox="0 0 1040 400" role="img" aria-label="Left, the one pattern: a white line along the top and part of the way down the left side. Middle, four copies overlapping to make a closed box 18 by 12. Right, four copies further apart, making a box 36 by 24 with small gaps in the middle of the top and bottom."><rect x="50" y="110" width="176" height="176" fill="#ffffff" opacity="0.1"/><rect x="50" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="61" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="72" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="83" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="94" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="105" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="116" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="127" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="138" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="149" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="160" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="171" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="182" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="193" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="204" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="215" y="110" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="50" y="121" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="50" y="132" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="50" y="143" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="50" y="154" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="50" y="165" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="50" y="176" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="50" y="187" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="50" y="198" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="50" y="209" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="50" y="220" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="50" y="231" width="11" height="11" fill="#ffffff" fill-opacity="0.85"/><rect x="320" y="130" width="176" height="176" fill="#57b6ff" opacity="0"/><rect x="320" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="331" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="342" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="353" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="364" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="375" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="386" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="397" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="408" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="419" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="430" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="441" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="452" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="463" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="474" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="485" y="130" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="320" y="141" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="320" y="152" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="320" y="163" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="320" y="174" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="320" y="185" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="320" y="196" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="320" y="207" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="320" y="218" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="320" y="229" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="320" y="240" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="320" y="251" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="342" y="130" width="176" height="176" fill="#4be04b" opacity="0"/><rect x="507" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="496" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="485" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="474" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="463" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="452" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="441" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="430" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="419" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="408" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="397" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="386" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="375" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="364" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="353" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="342" y="130" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="507" y="141" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="507" y="152" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="507" y="163" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="507" y="174" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="507" y="185" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="507" y="196" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="507" y="207" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="507" y="218" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="507" y="229" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="507" y="240" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="507" y="251" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="320" y="86" width="176" height="176" fill="#ffe23c" opacity="0"/><rect x="320" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="331" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="342" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="353" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="364" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="375" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="386" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="397" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="408" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="419" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="430" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="441" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="452" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="463" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="474" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="485" y="251" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="320" y="240" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="320" y="229" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="320" y="218" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="320" y="207" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="320" y="196" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="320" y="185" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="320" y="174" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="320" y="163" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="320" y="152" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="320" y="141" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="320" y="130" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="342" y="86" width="176" height="176" fill="#ff5a3c" opacity="0"/><rect x="507" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="496" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="485" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="474" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="463" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="452" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="441" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="430" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="419" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="408" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="397" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="386" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="375" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="364" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="353" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="342" y="251" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="507" y="240" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="507" y="229" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="507" y="218" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="507" y="207" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="507" y="196" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="507" y="185" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="507" y="174" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="507" y="163" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="507" y="152" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="507" y="141" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="507" y="130" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="600" y="70" width="176" height="176" fill="#57b6ff" opacity="0"/><rect x="600" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="611" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="622" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="633" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="644" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="655" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="666" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="677" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="688" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="699" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="710" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="721" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="732" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="743" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="754" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="765" y="70" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="600" y="81" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="600" y="92" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="600" y="103" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="600" y="114" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="600" y="125" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="600" y="136" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="600" y="147" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="600" y="158" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="600" y="169" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="600" y="180" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="600" y="191" width="11" height="11" fill="#57b6ff" fill-opacity="0.85"/><rect x="820" y="70" width="176" height="176" fill="#4be04b" opacity="0"/><rect x="985" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="974" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="963" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="952" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="941" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="930" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="919" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="908" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="897" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="886" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="875" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="864" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="853" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="842" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="831" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="820" y="70" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="985" y="81" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="985" y="92" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="985" y="103" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="985" y="114" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="985" y="125" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="985" y="136" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="985" y="147" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="985" y="158" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="985" y="169" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="985" y="180" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="985" y="191" width="11" height="11" fill="#4be04b" fill-opacity="0.85"/><rect x="600" y="158" width="176" height="176" fill="#ffe23c" opacity="0"/><rect x="600" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="611" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="622" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="633" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="644" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="655" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="666" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="677" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="688" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="699" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="710" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="721" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="732" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="743" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="754" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="765" y="323" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="600" y="312" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="600" y="301" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="600" y="290" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="600" y="279" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="600" y="268" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="600" y="257" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="600" y="246" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="600" y="235" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="600" y="224" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="600" y="213" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="600" y="202" width="11" height="11" fill="#ffe23c" fill-opacity="0.85"/><rect x="820" y="158" width="176" height="176" fill="#ff5a3c" opacity="0"/><rect x="985" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="974" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="963" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="952" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="941" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="930" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="919" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="908" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="897" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="886" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="875" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="864" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="853" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="842" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="831" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="820" y="323" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="985" y="312" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="985" y="301" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="985" y="290" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="985" y="279" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="985" y="268" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="985" y="257" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="985" y="246" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="985" y="235" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="985" y="224" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="985" y="213" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/><rect x="985" y="202" width="11" height="11" fill="#ff5a3c" fill-opacity="0.85"/></svg><figcaption>Left: the pattern, 16 pixels along and 12 down. Middle: in the main view the four overlap into a closed box. Right: in the far view the sides just meet, and 4 pixels stay open top and bottom.</figcaption></figure>
+<p>The lengths of the two lines are the only clever bit. Twelve down is the height of the small box, and exactly half the height of the big one. Sixteen along is nearly all of the small box, and leaves a neat gap in the big one. One pattern does for both sizes.</p>
+
+<h2>The code</h2>
+<figure class="code"><figcaption>The whole routine, labels tidied for the page</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; Once a frame: the four brackets, at either zoom. About 1,000 T.</span>
+<span class="c">; Clobbers AF, BC, DE, HL.</span>
+<span class="l">vb_frame:</span>
+    ld a, (zoom)
+    ld c, a                 <span class="c">; C = the zoom: 0 the main view (1/16), 1 the far view (1/8)</span>
+    ld hl, (cam_wy)
+    call .scale
+    ld a, h
+    or a
+    ld a, l
+    jr z, .below
+    xor a                   <span class="c">; the camera is above the map: hold the box at the top row</span>
+<span class="l">.below:</span>
+    add a, MM_Y
+    push af                 <span class="c">; the box's top</span>
+    ld hl, (cam_wx)
+    ld de, VIEW_X0
+    add hl, de
+    call .scale
+    ld de, MM_X + 64
+    add hl, de              <span class="c">; HL = the box's left side (it can pass 255)</span>
+    pop de                  <span class="c">; D = its top</span>
+    ld a, c
+    or a
+    <span class="c">; How far the right and bottom brackets are from the first: the box less 16.</span>
+    ld bc, 2 &lt;&lt; 8 | (-4 &amp; $FF)
+    jr z, .main             <span class="c">; an 18x12 box: 2 along, 4 back up</span>
+    ld bc, 20 &lt;&lt; 8 | 8      <span class="c">; a 36x24 one: 20 along, 8 down</span>
+<span class="l">.main:</span>
+    push bc
+    ld bc, $303B
+    ld a, VB_SPR
+    out (c), a              <span class="c">; the first of the four sprites</span>
+    pop bc
+    ld e, 0                 <span class="c">; top left, as drawn</span>
+    call .put
+    push hl
+    ld a, b
+    add hl, a               <span class="c">; (a Z80N add)</span>
+    ld e, %1000             <span class="c">; top right: mirrored in X</span>
+    call .put
+    pop hl
+    ld a, d
+    add a, c
+    ld d, a
+    ld e, %0100             <span class="c">; bottom left: mirrored in Y</span>
+    call .put
+    ld a, b
+    add hl, a
+    ld e, %1100             <span class="c">; bottom right: both. Falls into .put</span>
+
+<span class="c">; One sprite at (HL, D), mirrored by E. Keeps BC, DE, HL.</span>
+<span class="l">.put:</span>
+    ld a, l
+    out ($57), a            <span class="c">; X</span>
+    ld a, d
+    out ($57), a            <span class="c">; Y</span>
+    ld a, h
+    and 1
+    or e
+    out ($57), a            <span class="c">; X's ninth bit and the mirrors</span>
+    ld a, $80 | VB_PAT
+    out ($57), a            <span class="c">; visible, and the pattern. The port moves on to the next sprite</span>
+    ret
+
+<span class="c">; HL / 16 at the main view, / 8 at the far one, signed. Keeps C.</span>
+<span class="l">.scale:</span>
+    ld b, 4
+    ld a, c
+    or a
+    jr z, .shift
+    dec b
+<span class="l">.shift:</span>
+    sra h
+    rr l
+    djnz .shift
+    ret</code></pre></figure>
+<p>Setting it up is 256 bytes of pattern sent to port <code>$5B</code>, once. Code and pattern together are 384 bytes.</p>
+
+<h2>If you try it</h2>
+<ul>
+<li><b>Shift signed.</b> The camera can be to the left of the island’s middle, so its position goes below zero. <code>sra h</code> and <code>rr l</code> keep the sign.</li>
+<li><b>Send all four every frame.</b> Our world map turns the sprites off. Sending the box again each frame puts it back without anyone having to remember.</li>
+<li><b>Let the hardware do the edges.</b> Off the right or the bottom of the screen, sprites are cut off for you. The top is different: past the map’s top edge the box would be drawn over the view, so it’s held at the first row.</li>
+<li><b>It ignores hills.</b> High ground is drawn a little further up the view than the map thinks it is: half a map pixel for each step. You’d never notice. You will now.</li>
+<li><b>The bottom rows.</b> Our map ends at row 255 of a 256-row screen. Some displays hide the last few, so keep anything you must see out of there.</li>
+</ul>
+<div class="facts"><p><b>Checked in:</b> JNEXT, in both views, while scrolling, at the edges of the map, after jumping about by clicking on it, and in and out of the world map. <b>Not yet in CSpect or on a real Next.</b></p></div>
+
+<div class="facts"><p><b>Yours to use.</b> The code on this page is under the MIT licence: copyright 2026 mikeynma, use it, change it, share it, keep this notice. The game itself, its art and its words are all rights reserved.</p></div>
+<p>Next: <a href="../moving-the-earth/">Moving the earth</a>, <a href="../letters/">A hand of its own</a>, or <a href="../../">back to the game</a>.</p>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><p>Lay of the Land is a game in the making for the ZX Spectrum Next. <a href="https://mikeynma.github.io/">More games for the Next</a>.</p></div></footer>
+<dialog class="lightbox" aria-label="Picture">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-close" type="button" aria-label="Close" autofocus>&times;</button>
+</dialog>
+<script src="../../site.js"></script>
+</body>
+</html>
