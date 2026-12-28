@@ -96,7 +96,7 @@ figcaption, .shot span { display: block; margin-top: 12px; font-size: 0.93rem; l
 .god h3 { color: var(--ink); margin: 18px 0 8px; }
 .says { font-size: 1.12rem; line-height: 1.45; }
 .god dl { margin: 0; display: grid; gap: 8px; }
-.god dl div { display: grid; grid-template-columns: 76px 1fr; gap: 12px; }
+.god dl div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; }
 .god dt { color: var(--ink); font-weight: 600; }
 .god dd { margin: 0; color: var(--muted); }
 .god dd b { color: var(--fg); }
