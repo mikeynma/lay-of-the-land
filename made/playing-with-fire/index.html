@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playing with fire: how Lay of the Land was made</title>
+<meta name="description" content="How a forest fire spreads across an island on the ZX Spectrum Next while the game looks at one burning tile at a time. With the Z80N code.">
+<meta property="og:title" content="Playing with fire: how Lay of the Land was made">
+<meta property="og:description" content="How a forest fire spreads across an island on the ZX Spectrum Next while the game looks at one burning tile at a time. With the Z80N code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mikeynma.github.io/lay-of-the-land/made/playing-with-fire/">
+<meta property="og:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://mikeynma.github.io/lay-of-the-land/made/playing-with-fire/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta name="theme-color" content="#00001a">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/lay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/next/">&larr; All ZX Spectrum Next games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon-32.png" width="32" height="32" alt=""><span>Lay of the Land</span></a>
+    <nav aria-label="Pages"><a href="../../#play">The game</a><a href="../../#made">How it’s made</a><a href="../../#changes">News</a></nav>
+  </div>
+</header>
+<main id="main" class="article">
+<div class="wrap">
+<a class="back" href="../../#made">&lsaquo; How this was made</a>
+
+<h1>Playing with fire</h1>
+<p class="lead">You can set light to a forest now. The fire looks busy. It’s one short list, and the game only ever looks at the top of it.</p>
+
+<figure class="video wide"><video src="fire.mp4" poster="fire.png" width="768" height="576" autoplay muted loop playsinline controls preload="metadata" aria-label="A forest with grey keeps in it. The ground shakes, a tile glows red, and a ragged ring of burning tiles spreads outward and leaves bright grass behind it"></video><figcaption>Wildfire, in a real game. The keeps are fine. Their view has changed.</figcaption></figure>
+
+<h2>Only the oldest one matters</h2>
+<p>The obvious way to burn a forest is to go over the whole map every turn and ask each tile whether it’s on fire. The map is 64 by 64, so that’s 4,096 questions, and nearly all the answers are no.</p>
+<p>So we keep a list of what’s alight. And there’s a short cut hiding in it. Every tile burns for the same time, so they go out in the order they were lit. If the first one on the list isn’t done yet, nor is anything behind it. We can stop reading.</p>
+<p>That makes it a queue. New fires join at the back, the oldest leaves from the front. Ours is a ring of 32 places, so nothing ever gets shuffled along.</p>
+<figure class="code"><figcaption>A tile catches</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; Tile (B, C) catches, if it's forest, the queue has room and the fire</span>
+<span class="c">; has any left in it. Keeps BC. Changes AF, DE, HL.</span>
+<span class="l">light:</span>
+    ld a, b
+    or c
+    cp 64
+    ret nc                      <span class="c">; off the map (-1 is 255)</span>
+    ld a, (left)
+    or a
+    ret z                       <span class="c">; it's done enough</span>
+    ld a, (alight)
+    cp 32
+    ret nc
+    call terrain_at             <span class="c">; HL = the tile's byte in the map</span>
+    ld a, (hl)
+    cp FOREST
+    ret nz
+    ld (hl), FIRE
+    ld hl, left
+    dec (hl)
+    ld hl, alight
+    ld e, (hl)
+    inc (hl)
+    ld a, (head)                <span class="c">; its place: after the ones already in</span>
+    add a, e
+    and 31                      <span class="c">; round the ring</span>
+    ld hl, qx                   <span class="c">; three rows of 32: x, y and when</span>
+    add hl, a
+    ld (hl), b
+    ld de, 32
+    add hl, de
+    ld (hl), c
+    add hl, de
+    ld a, (now)
+    ld (hl), a
+    jp redraw                   <span class="c">; tile (B, C) has changed; keeps BC</span></code></pre></figure>
+<p>When the oldest tile goes out it turns to grass, and has a go at lighting the four tiles beside it. Each one catches about three times in four. That’s what makes the edge ragged. At four times in four you get a very tidy diamond, and nobody’s frightened of a diamond.</p>
+<figure class="code"><figcaption>One goes out, and may light four more</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; Every 4 ticks. Changes AF, BC, DE, HL.</span>
+<span class="l">step:</span>
+    ld a, (alight)
+    or a
+    ret z
+    ld a, (head)
+    ld hl, qx
+    add hl, a
+    ld b, (hl)
+    ld de, 32
+    add hl, de
+    ld c, (hl)                  <span class="c">; (B, C) = the one that's burnt longest</span>
+    add hl, de
+    ld a, (now)
+    sub (hl)
+    cp 24
+    ret c                       <span class="c">; not yet, so nor has any other</span>
+    ld hl, alight
+    dec (hl)
+    ld a, (head)
+    inc a
+    and 31
+    ld (head), a
+    call terrain_at
+    ld a, (hl)
+    cp FIRE
+    jr nz, $+4                  <span class="c">; somebody has changed it since</span>
+    ld (hl), GRASS
+    call redraw
+    inc b                       <span class="c">; the four beside it</span>
+    call .try
+    dec b
+    inc c
+    call .try
+    dec c
+    dec b
+    call .try
+    inc b
+    dec c
+<span class="l">.try:</span>
+    call random                 <span class="c">; A = 0 to 255; keeps BC</span>
+    cp 200
+    jp c, light                 <span class="c">; about three times in four</span>
+    ret</code></pre></figure>
+<p>At most one tile goes out a turn, and at most four catch. So a big fire costs the same each turn as a small one, and we know the worst it can do to the frame rate.</p>
+
+<h2>The map does the remembering</h2>
+<a class="shot wide" href="../../shots/wildfire.png" data-caption="Forest, fire, grass. Three numbers in the same byte."><img src="../../shots/wildfire.png" width="640" height="512" loading="lazy" alt="Glowing red and black tiles in a broken ring round grey keeps, bright grass inside the ring and dark forest outside it"><span>Forest, fire, grass. Three numbers in the same byte.</span></a>
+<p>Every tile already had a byte saying what it’s made of. Fire is just one more kind of ground, so there’s no second map to keep in step with the first. A burnt tile isn’t forest any more, so it can’t catch twice. That stops the fire going back over itself, and nobody had to write a rule for it.</p>
+<p>The rest came free. The small map picks its colour from that byte, so the fire shows up there. The panel reads it too, so if you point at the flames it says FIRE, in case you were wondering. People already refuse to walk on certain kinds of ground, and this is now one of them.</p>
+<p>It even borrows its picture. That’s the lava, spread thin.</p>
+
+<h2>Knowing when to stop</h2>
+<p>A fire that lights three neighbours out of four doesn’t get tired. Left alone it takes the whole forest, and some of our islands are mostly forest. So each one gets an allowance: 60 tiles, and it’s out.</p>
+<p>The ring is a limit as well. If 32 tiles are burning and a 33rd wants to join, it’s turned away. A very wide fire gets a bit thin at the edges instead of slowing the game down, and we’ve yet to see anybody notice.</p>
+
+<h2>If you try it</h2>
+<ul>
+<li><b>Burn on the world’s clock, not the screen’s.</b> This game runs at the same speed at 50 and 60 Hz, and can run three turns a frame. The fire counts turns, so it burns the same forest whichever you use.</li>
+<li><b>Write down when each tile was lit, not how long it has left.</b> Then nothing needs counting down. One byte will do: the subtraction still works when the clock goes past 255.</li>
+<li><b>Check that it’s still on fire.</b> Somebody may have dug a lake there in the meantime.</li>
+<li><b>Decide about houses early.</b> Villages here survive, but the trees round them don’t. That’s bad news if you’re an elf, and quite handy if you’re a human with an eye on the plot.</li>
+</ul>
+<div class="facts"><p><b>Checked in:</b> JNEXT. Forty fires on random maps, against the same fire written in Python: every tile the same. In the game, the same world played twelve ways ends up with the same land. <b>Not yet in CSpect or on a real Next.</b></p></div>
+
+<div class="facts"><p><b>Yours to use.</b> The code on this page is under the MIT licence: copyright 2026 mikeynma, use it, change it, share it, keep this notice. The game itself, its art and its words are all rights reserved.</p></div>
+<p>Next: <a href="../wolves-and-a-troll/">Wolves and a troll</a>, <a href="../finding-the-way/">Finding the way</a>, <a href="../which-way-is-up/">Which way is up?</a>, <a href="../moving-the-earth/">Moving the earth</a>, <a href="../view-box/">You are here</a>, <a href="../letters/">A hand of its own</a>, <a href="../music/">Music that keeps watch</a>, <a href="../small-from-big/">Keep the roof</a>, or <a href="../../">back to the game</a>.</p>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><p><span class="feedback">Found a bug, or want to tell us what you think? <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#109;&#105;&#107;&#101;&#121;&#110;&#109;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;?subject=Lay%20of%20the%20Land%20feedback">Email &#109;&#105;&#107;&#101;&#121;&#110;&#109;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></span><br>Lay of the Land is a game in the making for the ZX Spectrum Next. <a href="https://mikeynma.github.io/">More games for the Next</a>.</p></div></footer>
+<dialog class="lightbox" aria-label="Picture">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-close" type="button" aria-label="Close" autofocus>&times;</button>
+</dialog>
+<script src="../../site.js"></script>
+</body>
+</html>
