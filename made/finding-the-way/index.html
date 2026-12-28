@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finding the way: how Lay of the Land was made</title>
+<meta name="description" content="One walker’s path round lakes and lava on the ZX Spectrum Next: a flood fill in a byte a tile, spread a few tiles a frame, then read backwards. With the Z80N code.">
+<meta property="og:title" content="Finding the way: how Lay of the Land was made">
+<meta property="og:description" content="One walker’s path round lakes and lava on the ZX Spectrum Next: a flood fill in a byte a tile, spread a few tiles a frame, then read backwards. With the Z80N code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mikeynma.github.io/lay-of-the-land/made/finding-the-way/">
+<meta property="og:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://mikeynma.github.io/lay-of-the-land/made/finding-the-way/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta name="theme-color" content="#00001a">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/lay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/next/">&larr; All ZX Spectrum Next games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon-32.png" width="32" height="32" alt=""><span>Lay of the Land</span></a>
+    <nav aria-label="Pages"><a href="../../#play">The game</a><a href="../../#made">How it’s made</a><a href="../../#changes">News</a></nav>
+  </div>
+</header>
+<main id="main" class="article">
+<div class="wrap">
+<a class="back" href="../../#made">&lsaquo; How this was made</a>
+
+<h1>Finding the way</h1>
+<p class="lead">You click on the far side of a lake and your champion walks round it. That’s all a player ever sees, and all they should. Underneath, the game has just looked at 1,219 tiles to find the 23 that matter, and it did it in the scraps of time left over from everything else.</p>
+
+<figure class="video wide"><video src="flood.mp4" poster="flood.png" width="768" height="576" autoplay muted loop playsinline controls preload="metadata" aria-label="A map of an island seen from above. A pale tide spreads out from a red dot beside a volcano, flows round two lakes, reaches a white dot on the far shore, and a line of dots traces the way back"></video><figcaption>A real search from a real game, at about half speed. The red dot is the champion, the white one is where you clicked.</figcaption></figure>
+
+<h2>Pour water on it</h2>
+<p>Start with the tile the champion’s on. Mark every open tile next to it, then every open tile next to those, and carry on until one of them is the goal. It’s called a breadth-first search, and it spreads like a spilt drink. Since it goes out one step at a time all round, the first time it touches the goal it has come by a shortest way.</p>
+<p>There are cleverer searches that lean towards the goal and look at fewer tiles. They have to keep their list in order of promise, which costs time for every tile, and they do worst when there’s a lake in the way. Our whole island is 64 tiles by 64. We poured the drink.</p>
+
+<h2>A byte a tile</h2>
+<p>The usual way is to write down how far each tile is from the start, then walk downhill from the goal, looking at all the neighbours each time for the lowest number. We write down something else: which way we were going when we stepped onto it. There are eight ways, so it’s a number from 1 to 8.</p>
+<a class="shot wide" href="bytes.png" data-caption="Each tile’s arrow is the byte the game keeps. Start at the goal, go against the arrows, and there’s your path."><img src="bytes.png" width="864" height="528" loading="lazy" alt="Part of the map enlarged, every land tile holding an arrow; a line of gold tiles runs from the left, between the sea and a lake, and down to the goal"><span>Each tile’s arrow is the byte the game keeps. Start at the goal, go against the arrows, and there’s your path.</span></a>
+<p>Then nothing needs working out on the way back. The tile says how you got there, so you undo that and you’re on the one before.</p>
+<p>The same byte does two more jobs. Water and lava are <code>$FF</code>, and the start is <code>$FE</code>. So “is it blocked?”, “have we been here?” and “is it off the edge?” are all one question: is the byte anything but 0? The edges of the map are filled with <code>$FF</code> beforehand, and nobody has to check for them again.</p>
+<figure class="code"><figcaption>One tile off the queue, and its eight neighbours looked at</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; DE = the tile's address in the map, BC = the queue's tail.</span>
+<span class="c">; Changes AF, BC, HL. Keeps DE.</span>
+    MACRO PATH_PUSH way         <span class="c">; tile HL is reached: mark it, queue it</span>
+    ld (hl), way + 1
+    ld a, l
+    ld (bc), a
+    inc c
+    ld a, h
+    ld (bc), a
+    inc bc
+    res 2, b                    <span class="c">; the queue is 1K, so this wraps it</span>
+    ENDM
+
+    MACRO PATH_SIDE off, way    <span class="c">; north, south, east or west</span>
+    ld hl, off
+    add hl, de
+    ld a, (hl)
+    or a                        <span class="c">; not 0: a wall, or been here</span>
+    jr nz, .no
+    PATH_PUSH way
+<span class="l">.no:</span>
+    ENDM
+
+    MACRO PATH_DIAG off, way, back1, back2
+    ld hl, off                  <span class="c">; back1, back2: from the new tile to</span>
+    add hl, de                  <span class="c">; the two it squeezes between</span>
+    ld a, (hl)
+    or a
+    jr nz, .no
+    push hl
+    add hl, back1
+    ld a, (hl)
+    inc a                       <span class="c">; $FF, a wall?</span>
+    jr z, .pop
+    add hl, back2 - back1
+    ld a, (hl)
+    inc a
+<span class="l">.pop:</span>
+    pop hl
+    jr z, .no
+    PATH_PUSH way
+<span class="l">.no:</span>
+    ENDM
+
+<span class="l">.e:</span>  PATH_SIDE 1, 0             <span class="c">; the map is 64 tiles wide</span>
+<span class="l">.s:</span>  PATH_SIDE 64, 2
+<span class="l">.w:</span>  PATH_SIDE -1, 4
+<span class="l">.n:</span>  PATH_SIDE -64, 6
+<span class="l">.se:</span> PATH_DIAG 65, 1, -64, -1
+<span class="l">.sw:</span> PATH_DIAG 63, 3, 1, -64
+<span class="l">.nw:</span> PATH_DIAG -65, 5, 1, 64
+<span class="l">.ne:</span> PATH_DIAG -63, 7, 64, -1</code></pre></figure>
+
+<h2>Don’t cut the corner</h2>
+<p>A diagonal step passes between two other tiles. If either is water, a champion in full plate appears to stroll across the corner of a lake. So a diagonal needs both of them open. The straight ways are tried first, so when a diagonal ties with something plainer, the plainer one usually wins.</p>
+
+<h2>And back again</h2>
+<p>The path comes out backwards, goal first, and the champion wants it the other way round. So it’s written into its list from the end towards the front. If there are more than 128 steps the list wraps, and the ones left standing are the first 128, which are the ones they need. When they’ve walked those, they stop and search again.</p>
+<figure class="code"><figcaption>From the goal to the start, a step at a time</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; HL = the goal's address. Changes AF, BC, DE, HL.</span>
+<span class="l">.back:</span>
+    ld a, (hl)
+    cp $FE                      <span class="c">; the start: that's all of them</span>
+    jr z, .home
+    dec a
+    ld c, a                     <span class="c">; C = the way this tile was stepped onto</span>
+    push hl
+    ld hl, (path_len)
+    inc hl
+    ld (path_len), hl
+    xor a                       <span class="c">; the list is filled from its end back,</span>
+    sub l                       <span class="c">; so the last one written is the first step</span>
+    and PATH_STEPS - 1
+    add a, low PATH_WAYS
+    ld l, a
+    ld h, high PATH_WAYS
+    ld (hl), c
+    ld hl, path_offs            <span class="c">; undo the step</span>
+    ld a, c
+    add a, a
+    add hl, a                   <span class="c">; Z80N: HL + A</span>
+    ld e, (hl)
+    inc hl
+    ld d, (hl)
+    pop hl
+    add hl, de
+    jr .back
+
+<span class="l">path_offs:</span>  DW -1, -65, -64, -63, 1, 65, 64, 63</code></pre></figure>
+
+<h2>A bit at a time</h2>
+<p>All at once, that search would freeze the game for about two frames. Instead it spreads ten tiles a turn, which takes about six of the screen’s 312 lines. This one, the longest way round we could find on that island, took just over three seconds from the click. The champion finishes the step they’re on and stands there meanwhile, and it looks a lot like thinking.</p>
+<p>There are four champions and one map to flood, so they queue. Yours goes first. It’s your game.</p>
+
+<h2>If you can’t get there from here</h2>
+<p>People click on the sea. If the flood runs dry before it finds the goal, we look round the goal in bigger and bigger squares for any tile it did reach, and go there. The panel owns up, and they stand on the beach looking at where you meant.</p>
+
+<h2>If you try it</h2>
+<ul>
+<li><b>Use this for a few walkers with places to be.</b> For a crowd all going to one spot, flood out from the spot instead, once, and let everybody read the same map. Our ordinary people follow their banner that way.</li>
+<li><b>The land can change while they walk.</b> In this game that’s the point. Check each tile before stepping on it, and search again if it’s gone.</li>
+<li><b>The queue is a ring of 512 tiles, and it isn’t checked.</b> The most we saw waiting on an open 63 by 63 map was 248. A bigger map wants a bigger ring.</li>
+<li><b>Line things up in memory.</b> The map starts on a 4K boundary and the queue on a 2K one, so wrapping round is one <code>res</code>.</li>
+<li><b>It takes 4K for the map and its edge, 1K for the queue, and 128 bytes a walker.</b> The map and the queue are only busy during a search.</li>
+<li><b>Test it against something slow and simple.</b> We ran 200 random maps through this and through a dozen lines of Python, and compared the lengths. It’s the kind of code that’s right until there’s a pond.</li>
+</ul>
+<div class="facts"><p><b>Checked in:</b> JNEXT, on 200 random maps against a Python version, and in play. The clip and the arrows are drawn by the Python version from a game’s own land, and every tile was checked against the game’s memory. <b>Not yet in CSpect or on a real Next.</b></p></div>
+
+<div class="facts"><p><b>Yours to use.</b> The code on this page is under the MIT licence: copyright 2026 mikeynma, use it, change it, share it, keep this notice. The game itself, its art and its words are all rights reserved.</p></div>
+<p>Next: <a href="../which-way-is-up/">Which way is up?</a>, <a href="../moving-the-earth/">Moving the earth</a>, <a href="../view-box/">You are here</a>, <a href="../letters/">A hand of its own</a>, <a href="../music/">Music that keeps watch</a>, <a href="../small-from-big/">Keep the roof</a>, or <a href="../../">back to the game</a>.</p>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><p><span class="feedback">Found a bug, or want to tell us what you think? <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#109;&#105;&#107;&#101;&#121;&#110;&#109;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;?subject=Lay%20of%20the%20Land%20feedback">Email &#109;&#105;&#107;&#101;&#121;&#110;&#109;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></span><br>Lay of the Land is a game in the making for the ZX Spectrum Next. <a href="https://mikeynma.github.io/">More games for the Next</a>.</p></div></footer>
+<dialog class="lightbox" aria-label="Picture">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-close" type="button" aria-label="Close" autofocus>&times;</button>
+</dialog>
+<script src="../../site.js"></script>
+</body>
+</html>
