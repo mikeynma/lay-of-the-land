@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which way is up? How Lay of the Land was made</title>
+<meta name="description" content="Making the height of isometric land readable in Lay of the Land, on the ZX Spectrum Next: a tone for each height, light from one side, a calmer texture, and no extra memory pages. With the Z80N code.">
+<meta property="og:title" content="Which way is up? How Lay of the Land was made">
+<meta property="og:description" content="Making the height of isometric land readable in Lay of the Land, on the ZX Spectrum Next: a tone for each height, light from one side, a calmer texture, and no extra memory pages. With the Z80N code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mikeynma.github.io/lay-of-the-land/made/which-way-is-up/">
+<meta property="og:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://mikeynma.github.io/lay-of-the-land/made/which-way-is-up/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta name="theme-color" content="#00001a">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/lay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/next/">&larr; All ZX Spectrum Next games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon-32.png" width="32" height="32" alt=""><span>Lay of the Land</span></a>
+    <nav aria-label="Pages"><a href="../../#play">The game</a><a href="../../#made">How it’s made</a><a href="../../#changes">News</a></nav>
+  </div>
+</header>
+<main id="main" class="article">
+<div class="wrap">
+<a class="back" href="../../#made">&lsaquo; How this was made</a>
+
+<h1>Which way is up?</h1>
+<p class="lead">Raising and sinking the land is the whole game, and for two weeks you couldn’t see how high it was. The first person to play it properly said so: on grass, they never knew which bit to raise and which to lower. Fixing it took no new memory pages, and about 60 clock ticks a tile.</p>
+
+<div class="pair wide"><a class="shot" href="before.png" data-caption="Before. There are three heights of grass here. Good luck."><img src="before.png" width="576" height="384" loading="lazy" alt="Elf homes on dark, streaky green land where the slopes and the flat ground look nearly the same"><span>Before. There are three heights of grass here. Good luck.</span></a><a class="shot" href="after.png" data-caption="After: the same place, the same game, the same moment."><img src="after.png" width="576" height="384" loading="lazy" alt="The same homes on land where each level is its own shade of green, slopes are bright on one side and dark on the other, and faint lines mark the tiles"><span>After: the same place, the same moment.</span></a></div>
+
+<h2>Three things were wrong, all of them in the art</h2>
+<ul>
+<li><b>Flat was flat.</b> A flat tile at height 1 and a flat tile at height 4 were the same picture. On an isometric screen a high tile only differs from a low one by where it’s drawn, and with nothing beside it to compare, your eye can’t tell.</li>
+<li><b>The grass shouted over the hills.</b> The painted texture went from dark to light and back every few pixels. That was a bigger change than the shading on a slope, so the slopes drowned in it.</li>
+<li><b>The light came from the top of the screen.</b> The two slopes you see most, facing down to the left and down to the right, were both in the shade.</li>
+</ul>
+
+<h2>What we did about it</h2>
+<ul>
+<li><b>A tone for each height.</b> Grass and forest each have one ramp of colours, from dark and cool to pale and warm. A flat tile sits further up it the higher it is. The hue moves as well as the brightness, because a brighter green alone just looks sunnier.</li>
+<li><b>A quieter texture.</b> It has the same painted detail, squeezed until it wanders about a third of a step along the ramp. You can still tell it’s grass.</li>
+<li><b>Light from the left.</b> Slopes facing left are bright and those facing right are dark. The walls of the buildings were already painted that way, so now everything on the island agrees about where the sun is.</li>
+<li><b>A seam.</b> One pixel, one step darker, along each tile’s top edges. You can count tiles now, which matters when you’re paying by the corner.</li>
+</ul>
+<a class="shot" href="tones.png" data-caption="Heights 1 to 4, left to right: grass above, forest below."><img src="tones.png" width="1120" height="320" loading="lazy" alt="Four diamonds of grass from dark blue-green to yellow-green, and under them four of forest from near black to mid green"><span>Heights 1 to 4, left to right: grass above, forest below.</span></a>
+
+<h2>Where to put 24 more tiles</h2>
+<p>Each kind of ground is 15 shapes in 4 variants, and two kinds fill an 8K page with 452 bytes over. A flat tile is 256 bytes. So the 24 new ones, three more heights for two kinds of ground in four variants, went into the gaps at the ends of the pages, wherever the packer found one.</p>
+<p>They could be anywhere, then, so there’s a table: three bytes a tile, the page and the address. With a row for every height from 0 to 7 it’s 192 bytes, and nothing has to check whether a height is out of range.</p>
+<p>Slopes don’t need any of this. A slope has a light side and a dark side, and that tells you enough.</p>
+
+<h2>The code</h2>
+<p>This runs only for flat tiles. By now the drawing knows which picture it wants (a kind of ground and a variant) and the tile’s lowest corner.</p>
+<figure class="code"><figcaption>A flat tile picks its picture by height</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; D = ART0 + the picture (kind * 4 + variant), E = height * 16, A = 0.</span>
+<span class="c">; Returns DE = its 256 pixels, with their page in slot 3. Changes AF, HL.</span>
+<span class="l">.flat:</span>
+    ld a, d
+    sub ART0 + TIER_MAT * 4   <span class="c">; grass is the first kind with tones,</span>
+    cp TIER_ARTS              <span class="c">; forest the last</span>
+    ld l, a
+    ld a, 0
+    jr nc, .shaped            <span class="c">; anything else has one flat tile, like any shape</span>
+    ld (td_s2), a
+    ld a, e                   <span class="c">; height * 16, halved: height * 8 + the picture</span>
+    rrca
+    add a, l
+    ld l, a                   <span class="c">; three bytes an entry</span>
+    add a, a
+    add a, l
+    ld hl, ter_flats
+    add hl, a                 <span class="c">; Z80N: HL + A in one go</span>
+    ld a, (hl)
+    nextreg $53, a            <span class="c">; its page</span>
+    inc hl
+    ld e, (hl)
+    inc hl
+    ld d, (hl)                <span class="c">; and its pixels</span></code></pre></figure>
+
+<h2>If you try it</h2>
+<ul>
+<li><b>Try it on a screenshot first.</b> We saved a picture and the game’s memory at the same moment, then had a Python script draw the ground again from the heights in memory and swap in only the pixels that were ground. The houses and people stayed put. Three looks took two minutes, and the game wasn’t touched.</li>
+<li><b>Look at it in grey.</b> If you can’t read the hills with the colour off, more colour won’t help.</li>
+<li><b>Ask somebody who hasn’t been staring at it.</b> We gave an image model some screenshots and asked what was wrong. Its list was the same as ours. The player who couldn’t find the hill had got there first.</li>
+<li><b>Mind the palette.</b> The two ramps are five colours longer than before, so the buildings’ colours moved up eight places to make room.</li>
+<li><b>Your timings change.</b> Our land is drawn against the clock, a few tiles a frame. Every flat tile now takes a little longer, so we ran the frame checks again.</li>
+</ul>
+<div class="facts"><p><b>Checked in:</b> JNEXT, in the main and far views, scrolling every way and shaping the land, and compared pixel for pixel with a full redraw. <b>Not yet in CSpect or on a real Next.</b></p></div>
+
+<div class="facts"><p><b>Yours to use.</b> The code on this page is under the MIT licence: copyright 2026 mikeynma, use it, change it, share it, keep this notice. The game itself, its art and its words are all rights reserved.</p></div>
+<p>Next: <a href="../moving-the-earth/">Moving the earth</a>, <a href="../view-box/">You are here</a>, <a href="../letters/">A hand of its own</a>, <a href="../music/">Music that keeps watch</a>, <a href="../small-from-big/">Keep the roof</a>, or <a href="../../">back to the game</a>.</p>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><p><span class="feedback">Found a bug, or want to tell us what you think? <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#109;&#105;&#107;&#101;&#121;&#110;&#109;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;?subject=Lay%20of%20the%20Land%20feedback">Email &#109;&#105;&#107;&#101;&#121;&#110;&#109;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></span><br>Lay of the Land is a game in the making for the ZX Spectrum Next. <a href="https://mikeynma.github.io/">More games for the Next</a>.</p></div></footer>
+<dialog class="lightbox" aria-label="Picture">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-close" type="button" aria-label="Close" autofocus>&times;</button>
+</dialog>
+<script src="../../site.js"></script>
+</body>
+</html>

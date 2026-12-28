@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep the roof: how Lay of the Land was made</title>
+<meta name="description" content="How Lay of the Land’s 32x32 buildings and 16x16 people were made out of one painting: what survives shrinking, what has to be drawn, and how to light a person sixteen pixels tall. With the Python.">
+<meta property="og:title" content="Keep the roof: how Lay of the Land was made">
+<meta property="og:description" content="How Lay of the Land’s 32x32 buildings and 16x16 people were made out of one painting: what survives shrinking, what has to be drawn, and how to light a person sixteen pixels tall. With the Python.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mikeynma.github.io/lay-of-the-land/made/small-from-big/">
+<meta property="og:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://mikeynma.github.io/lay-of-the-land/made/small-from-big/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta name="theme-color" content="#00001a">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/lay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/next/">&larr; All ZX Spectrum Next games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon-32.png" width="32" height="32" alt=""><span>Lay of the Land</span></a>
+    <nav aria-label="Pages"><a href="../../#play">The game</a><a href="../../#made">How it’s made</a><a href="../../#changes">News</a></nav>
+  </div>
+</header>
+<main id="main" class="article">
+<div class="wrap">
+<a class="back" href="../../#made">&lsaquo; How this was made</a>
+
+<h1>Keep the roof</h1>
+<p class="lead">Every building in the game goes back to one painting. A building gets 32 pixels by 32, a person gets 16 by 16, and a painting doesn’t know that. This is what came through the shrinking, what didn’t, and what we did about the walls.</p>
+
+<div class="pair wide"><a class="shot" href="village.png" data-caption="The painting, or the corner of it with the humans in."><img src="village.png" width="640" height="512" loading="lazy" alt="A painted village of thatched, timber-framed cottages and a small stone chapel between a river and a lake, seen from above at an angle"><span>The painting, or the corner of it with the humans in.</span></a><a class="shot" href="../../shots/humans.png" data-caption="The game. Same thatch, new walls."><img src="../../shots/humans.png" width="640" height="512" loading="lazy" alt="The game: small thatched cottages, timbered halls and grey keeps with blue flags, and farmers in straw hats walking between them"><span>The game. Same thatch, new walls.</span></a></div>
+<p>First, where the painting comes from. It’s AI-generated, with Nano Banana, Google’s picture model. We had three made in different styles and picked this one, and the look of the whole game is taken from it. The roofs, domes and spires below are cut out of it. The rest of the buildings, and all of the people, are drawn pixel by pixel in Python scripts.</p>
+
+<h2>What survives</h2>
+<p>The obvious way is to cut out a house, shrink it and go home early. Half of that works.</p>
+<div class="steps wide"><a class="shot" href="roof-painted.png" data-caption="The painting, about 50 pixels of house."><img src="roof-painted.png" width="320" height="320" loading="lazy" alt="A painted cottage with a thatched roof, a chimney and timber-framed walls, enlarged"><span>The painting, about 50 pixels of house.</span></a><a class="shot" href="roof-shrunk.png" data-caption="Shrunk to half, in the Next’s colours. Look at the walls."><img src="roof-shrunk.png" width="320" height="320" loading="lazy" alt="The same cottage at half the size: the roof is still a thatched roof, the walls are a scatter of grey, brown and white specks"><span>Shrunk to half, in the Next’s colours. Look at the walls.</span></a><a class="shot" href="roof-done.png" data-caption="The game’s. The roof is the painting’s. The walls aren’t."><img src="roof-done.png" width="320" height="320" loading="lazy" alt="The finished cottage on the game's grass: the same roof over clear cream walls with dark beams, a door and lit windows"><span>The game’s. The roof is the painting’s. The walls aren’t.</span></a></div>
+<p>The roof comes through because it’s one big shape in one material. Average four bits of thatch and you get thatch. Domes and spires are the same: a plain surface, and an outline you’d know anywhere.</p>
+<p>A timber-framed wall is the opposite. It’s all thin dark lines on pale plaster, and the lines are about two pixels wide before you start. Average those and you get grey, in several shades, none of them a wall. No filter puts it back, because at this size it was never there.</p>
+<p>So keep the big shapes and draw the lines yourself.</p>
+
+<h2>Walls, drawn flat</h2>
+<p>The ground here goes along two pixels for every one down, and so must the foot of a wall. Drawing windows on that slope by hand is a good way to stop liking windows. So each wall is typed in flat, as rows of letters, and a script leans it over.</p>
+<div class="steps wide"><a class="shot" href="walls-flat.png" data-caption="As typed: the long wall and the gable end."><img src="walls-flat.png" width="320" height="320" loading="lazy" alt="Two small flat walls side by side: a long low one with a door and two lit windows, and a tall one with sloping shoulders"><span>As typed: the long wall and the gable end.</span></a><a class="shot" href="walls-sheared.png" data-caption="Leaned over, one down for every two along."><img src="walls-sheared.png" width="320" height="320" loading="lazy" alt="The same two walls sheared to meet at a corner, one going down to the right and the other up"><span>Leaned over, one down for every two along.</span></a><a class="shot" href="walls-roofed.png" data-caption="With the painting’s roof on, and a row of shadow under the eaves."><img src="walls-roofed.png" width="320" height="320" loading="lazy" alt="The same walls with the thatched roof on top and a dark line under it"><span>With the painting’s roof on, and a row of shadow under the eaves.</span></a></div>
+<figure class="code"><figcaption>The whole trick, and one wall to try it on</figcaption><pre tabindex="0" aria-label="Python code"><code>def <span class="l">face</span>(put, x0, base, way, rows):
+<span class="c">    """A wall drawn flat, sheared onto the ground's 2:1 line. rows: a letter a pixel, top first.</span>
+<span class="c">    Its foot is at row base in column x0. way: 1 for a left wall, which goes down to the right,</span>
+<span class="c">    -1 for a right one, which goes up."""</span>
+    for i in range(len(rows[0])):
+        foot = base + way * ((i + (way &lt; 0)) // 2)          <span class="c"># a row for every two columns</span>
+        for j, row in enumerate(reversed(rows)):
+            if row[i] != ".":                               <span class="c"># a dot leaves what's there</span>
+                put(x0 + i, foot - j, row[i])               <span class="c"># put(x, y, letter) sets one pixel</span>
+
+<span class="c"># The cottage's long wall. b dark beam, w lit timber, p q s plaster getting shadier,</span>
+<span class="c"># g a lit window, k the door</span>
+WALL = ["bbbbbbbbbbbbbb",
+        "wppwppppwppppw",
+        "wppwppppwppppw",
+        "wgqwpwwpwgqpqw",
+        "wgqwpkkpwgqqqw",
+        "wqqwqkkqwqqqqw",
+        "wqqwqkkqwqqqsw",
+        "bbbbbbbbbbbbbb"]
+face(put, 4, 23, 1, WALL)</code></pre></figure>
+<p>A column never changes, it only moves up or down. So a post that’s straight in the text is straight on the house, and a one-pixel beam stays one pixel. The colours are the painting’s: we only took over the arranging.</p>
+<p>The dwarves’ halls and the orcs’ tents are drawn too. The painting has both, but nothing with a shape that fits one tile. We used its materials: cut stone with a pale edge where the sun gets it, and hides sewn together with bone.</p>
+
+<h2>A few colours each</h2>
+<p>The Next can show 512 colours. Let a shrunk painting pick from all of them and that one roof uses 18, which is a lot of kinds of straw. So each piece may only use a short list picked for its people, and the roof in the game has 11. The elves’ wood is one ramp of eight.</p>
+<div class="wide"><a class="shot" href="sheet.png" data-caption="Hut, house, hall, keep, shrine and one of the locals, with all the colours in each people’s buildings."><img src="sheet.png" width="1040" height="640" loading="lazy" alt="Four rows of five small buildings with a person and a palette beside each: thatch, timber and grey stone for the humans, pale domes for the elves, dark cut stone with fires for the dwarves, red-brown tents with tusks for the orcs"><span>Hut, house, hall, keep, shrine and one of the locals, with all the colours in each people’s buildings.</span></a></div>
+<p>All twenty buildings come to 53 colours between them. That matters, as they share Layer 2’s 256 with the land.</p>
+<p>“Nearest” is worth getting right. Plain red, green and blue are poor at saying how different two colours look. Oklab is a way of writing them down that’s good at it. On that roof about one pixel in eight picks a different colour when you measure this way, and it’s only a few lines:</p>
+<figure class="code"><figcaption>Snapping to a short list</figcaption><pre tabindex="0" aria-label="Python code"><code>import numpy as np
+
+def <span class="l">oklab</span>(rgb):
+<span class="c">    """sRGB colours, 0 to 1, as Oklab: lightness, green to red, blue to yellow."""</span>
+    c = np.asarray(rgb, float)
+    c = np.where(c &lt;= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)  <span class="c"># undo the gamma</span>
+    lms = np.cbrt(c @ np.array([[0.4122214708, 0.2119034982, 0.0883024619],
+                                [0.5363325363, 0.6806995451, 0.2817188376],
+                                [0.0514459929, 0.1073969566, 0.6299787005]]))
+    return lms @ np.array([[0.2104542553, 1.9779984951, 0.0259040371],
+                           [0.7936177850, -2.4285922050, 0.7827717662],
+                           [-0.0040720468, 0.4505937099, -0.8086757660]])
+
+def <span class="l">nearest</span>(rgb, palette):
+<span class="c">    """For each colour in rgb (0-255), the nearest in palette (the Next's, 0-7 a channel)."""</span>
+    lab, pal = oklab(np.asarray(rgb) / 255), oklab(np.array(palette) / 7)
+    gap = (lab[..., None, :] - pal) ** 2
+    return (gap * [1, 1.5, 1.5]).sum(-1).argmin(-1)     <span class="c"># hue counts for more than light</span>
+
+<span class="c"># All the living wood in the elves' town, dark to light</span>
+WOOD = [(1, 1, 0), (2, 2, 1), (3, 3, 2), (4, 4, 3), (5, 5, 3), (6, 6, 4), (7, 7, 5), (7, 7, 6)]</code></pre></figure>
+<p>After that, the pixels down the right and along the bottom of each cut-out piece go to 60% and the ones on the left and top to 80%, before they’re snapped. It makes an edge without a black line. Gold and moonstone are let off the dark on the lit side: things that shine look dirty with it.</p>
+
+<h2>Half the size again</h2>
+<p>The far view needs every building at 16 by 16. The usual way is to average each block of four pixels. In a photograph that’s right. In pixel art it makes colours nobody chose, and puts them exactly where the beams were.</p>
+<p>So work out the average, then throw it away and keep whichever of the four pixels was nearest to it.</p>
+<div class="steps wide"><a class="shot" href="half-from.png" data-caption="The house, 17 colours."><img src="half-from.png" width="320" height="320" loading="lazy" alt="The finished cottage on a dark background"><span>The house, 17 colours.</span></a><a class="shot" href="half-mean.png" data-caption="Averaged: 19 colours, and six of them are new."><img src="half-mean.png" width="320" height="320" loading="lazy" alt="The cottage at half size, blurred, with stray orange, teal and dark red pixels"><span>Averaged: 19 colours, and six of them are new.</span></a><a class="shot" href="half-near.png" data-caption="The pixel nearest the average: 14, all from the house."><img src="half-near.png" width="320" height="320" loading="lazy" alt="The cottage at half size with a cleaner roof, pale walls and dark beams"><span>The pixel nearest the average: 14, all from the house.</span></a></div>
+<figure class="code"><figcaption>Halving without inventing colours. It uses oklab from above</figcaption><pre tabindex="0" aria-label="Python code"><code>def <span class="l">half</span>(picture):
+<span class="c">    """Half the size, with no new colours. picture: rows of colours (0-7 a channel) or None."""</span>
+    out = []
+    for y in range(0, len(picture), 2):
+        out.append([])
+        for x in range(0, len(picture[0]), 2):
+            four = [picture[y + b][x + a] for b in (0, 1) for a in (0, 1)]
+            four = [c for c in four if c is not None]
+            if len(four) &lt; 2:                               <span class="c"># three of them empty: so is this</span>
+                out[-1].append(None)
+                continue
+            lab = oklab(np.array(four) / 7)
+            far = ((lab - lab.mean(0)) ** 2).sum(1)         <span class="c"># how far each is from their average</span>
+            out[-1].append(four[int(far.argmin())])         <span class="c"># keep the nearest, not the average</span>
+    return out</code></pre></figure>
+<p>It isn’t magic. At this size a door is a pixel, and nothing in the sums knows it’s a door. In the game the edges are darkened again and ten of the twenty small pictures had some pixels put right by hand.</p>
+
+<h2>Lighting a very small person</h2>
+<p>People are drawn, not shrunk. A person in the painting is about ten pixels wide, and at the scale of the houses would arrive with five.</p>
+<p>Without an outline they sink into the ground. With a black one all round they’re easy to see, and they look like stickers. So there are two outlines. On the shadow side, right and below, it’s black. On the lit side it’s the dark version of whatever it goes round: brown round a straw hat, dark blue round a blue smock, dark grey round white hair.</p>
+<div class="steps wide"><a class="shot" href="people-none.png" data-caption="No outline. The elf is mostly weather."><img src="people-none.png" width="320" height="320" loading="lazy" alt="A farmer and a dwarf on grass, an elf and an orc on snow, with no outlines: the elf's white hair disappears into the snow"><span>No outline. The elf is mostly weather.</span></a><a class="shot" href="people-black.png" data-caption="Black all round. Clear, and stuck on."><img src="people-black.png" width="320" height="320" loading="lazy" alt="The same four with a black line all the way round each"><span>Black all round. Clear, and stuck on.</span></a><a class="shot" href="people-lit.png" data-caption="Black on the shadow side only. This is the game’s."><img src="people-lit.png" width="320" height="320" loading="lazy" alt="The same four with coloured outlines on their top and left and black on their right and bottom"><span>Black on the shadow side only. This is the game’s.</span></a></div>
+<figure class="code"><figcaption>One outline, two sides</figcaption><pre tabindex="0" aria-label="Python code"><code><span class="c"># The lit side's outline, by the colour it goes round. 0 black, 1 2 skin, 4 5 the god's cloth,</span>
+<span class="c"># d its light, 6 hair, 7 dark steel, 8 white, 9 a leather and wood, b straw, c bone,</span>
+<span class="c"># e steel, f orc</span>
+LIT = {"1": "a", "2": "a", "4": "5", "5": "0", "d": "5", "6": "0", "7": "0", "8": "7",
+       "9": "a", "a": "6", "b": "a", "c": "a", "e": "7", "f": "7"}
+
+def <span class="l">outline</span>(g):
+<span class="c">    """g: 16 rows of 16 letters, a dot where it's empty. The same, with a line round it."""</span>
+    at = lambda x, y: g[y][x] if 0 &lt;= x &lt; 16 and 0 &lt;= y &lt; 16 else "."
+    out = [list(row) for row in g]
+    for y in range(16):
+        for x in range(16):
+            if g[y][x] != ".":
+                continue
+            if at(x - 1, y) not in ".0" or at(x, y - 1) not in ".0":
+                out[y][x] = "0"                         <span class="c"># right of something, or under it: shadow</span>
+            else:                                       <span class="c"># left of something, or over it: lit</span>
+                out[y][x] = LIT.get(at(x, y + 1)) or LIT.get(at(x + 1, y)) or "."
+    return ["".join(row) for row in out]</code></pre></figure>
+<p>It’s a small difference at this zoom, and a bigger one with a crowd of them in view. Thin things, like the elf’s bow or the shaft of a hayfork, are typed in with letters that aren’t in the table. They get the shadow and no lit side, or they’d come out three pixels fat.</p>
+
+<h3>Hats and tools</h3>
+<p>You can’t tell an elf from a human by the face, because there are about four pixels of face. You can’t do it by colour either: colour says whose side they’re on, and gods here steal each other’s people. That leaves the outline, and the parts of it you notice are the top and whatever’s sticking out.</p>
+<ul>
+<li><b>Humans:</b> a broad straw hat and a hayfork.</li>
+<li><b>Elves:</b> long silver hair and a longbow.</li>
+<li><b>Dwarves:</b> a round helmet, an axe, and a beard with somebody behind it.</li>
+<li><b>Orcs:</b> the head hangs in front instead of on top, and there’s a cleaver.</li>
+</ul>
+<p>About a third of the body is in the god’s colour. Less, and you can’t tell whose they are. More, and you can’t tell what.</p>
+
+<h2>Stay off next door’s grass</h2>
+<p>A building stands on a tile, and it’s taller than one. So where may its pixels go? On its own tile, or up over the tiles behind. Never on the ones in front.</p>
+<div class="steps wide"><a class="shot" href="tile-where.png" data-caption="The red is out of bounds: the tiles in front, and either side."><img src="tile-where.png" width="320" height="320" loading="lazy" alt="A patch of grass with a clear upright column 32 pixels wide, pointed at the bottom like the tile's front edges; everything below and beside it is tinted red"><span>The red is out of bounds: the tiles in front, and either side.</span></a><a class="shot" href="tile-in.png" data-caption="A house that keeps to it."><img src="tile-in.png" width="320" height="320" loading="lazy" alt="The cottage standing on the grass, its foot along the front edges of its tile"><span>A house that keeps to it.</span></a><a class="shot" href="tile-out.png" data-caption="Six rows lower, after the tiles in front were drawn again."><img src="tile-out.png" width="320" height="320" loading="lazy" alt="The same cottage with its foot cut off by the grass in front, as if it had sunk"><span>Six rows lower, after the tiles in front were drawn again.</span></a></div>
+<p>The game redraws single tiles all the time, whenever the ground moves, and in any order (<a href="../moving-the-earth/">Moving the earth</a> has why). When it draws a tile, it draws any building that reaches up over it from in front straight afterwards. If a building could also hang down over the tile in front, every tile would have to look both ways, and sooner or later one would forget.</p>
+<p>It’s a rule for the artist that saves the programmer a lot of work. The script enforces it: anything below the tile’s front edges is cut off before the picture is packed.</p>
+
+<h2>If somebody paints a proper one</h2>
+<p>All this is what you do when you have one painting and twenty buildings to find in it. A sheet painted for the job would be better, so there’s a way in for one: a picture per people, and if it’s there the script uses that and not ours.</p>
+<ul>
+<li>One row of five square cells: hut, house, hall, keep, shrine. A cell is 32 pixels, or any whole number of times that.</li>
+<li>The tile’s diamond fills the bottom half of the cell. The building stands on it, and may go up to the top.</li>
+<li>The background is flat magenta, or see-through.</li>
+</ul>
+<p>Each cell is shrunk by averaging, trimmed to its tile and snapped to the 512. Then the rarest colours are joined to their nearest neighbours until all four peoples fit in 64. No one has painted a sheet yet. We’ve only fed it our own houses, blown up eight times on magenta, and every pixel came back.</p>
+
+<h2>If you try it</h2>
+<ul>
+<li><b>Two colours are missing.</b> Layer 2’s see-through colour is matched on the top eight bits of nine, so the default, <code>$E3</code>, takes out two of the 512. Never snap to either, or you’ll have a hole in a roof.</li>
+<li><b>Average with the edges in mind.</b> Multiply each colour by how solid it is, add up, then divide. Otherwise the grass round a cut-out creeps into the roof.</li>
+<li><b>Sharpen a little before you shrink,</b> not after. After, there’s nothing left to sharpen.</li>
+<li><b>One sun.</b> Ours is at the top left in the painting, on the walls and on the people. Get one wrong and it’s the only thing you see.</li>
+<li><b>Look at it on the real ground, at the real size.</b> Everything looks good at eight times on a dark background. We chose these pictures too.</li>
+</ul>
+<div class="facts"><p><b>Checked in:</b> JNEXT: the finished buildings and people in play, in both views. The Python on this page was run as you see it, and gives the same pixels as the game’s own scripts. <b>Not yet in CSpect or on a real Next,</b> where the colours may well look different on your screen.</p></div>
+
+<div class="facts"><p><b>Yours to use.</b> The code on this page is under the MIT licence: copyright 2026 mikeynma, use it, change it, share it, keep this notice. The game itself, its art (the pictures and the lettered wall above too) and its words are all rights reserved.</p></div>
+<p>Next: <a href="../which-way-is-up/">Which way is up?</a>, <a href="../moving-the-earth/">Moving the earth</a>, <a href="../view-box/">You are here</a>, <a href="../letters/">A hand of its own</a>, <a href="../music/">Music that keeps watch</a>, or <a href="../../">back to the game</a>.</p>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><p>Lay of the Land is a game in the making for the ZX Spectrum Next. <a href="https://mikeynma.github.io/">More games for the Next</a>.</p></div></footer>
+<dialog class="lightbox" aria-label="Picture">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-close" type="button" aria-label="Close" autofocus>&times;</button>
+</dialog>
+<script src="../../site.js"></script>
+</body>
+</html>
