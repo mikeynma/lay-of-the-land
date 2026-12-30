@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The land counts its dead: how Lay of the Land was made</title>
+<meta name="description" content="How a strategy game on the ZX Spectrum Next remembers where people died in 64 bytes, raises a barrow there, and moves a herd without dropping a frame. With the Z80N code.">
+<meta property="og:title" content="The land counts its dead: how Lay of the Land was made">
+<meta property="og:description" content="How a strategy game on the ZX Spectrum Next remembers where people died in 64 bytes, raises a barrow there, and moves a herd without dropping a frame. With the Z80N code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mikeynma.github.io/lay-of-the-land/made/counting-the-dead/">
+<meta property="og:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://mikeynma.github.io/lay-of-the-land/made/counting-the-dead/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta name="theme-color" content="#00001a">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/lay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/next/">&larr; All ZX Spectrum Next games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon-32.png" width="32" height="32" alt=""><span>Lay of the Land</span></a>
+    <nav aria-label="Pages"><a href="../../#play">The game</a><a href="../../#made">How it’s made</a><a href="../../#changes">News</a></nav>
+  </div>
+</header>
+<main id="main" class="article">
+<div class="wrap">
+<a class="back" href="../../#made">&lsaquo; How this was made</a>
+
+<h1>The land counts its dead</h1>
+<p class="lead">If enough people die in one place, a barrow rises there and a dead king comes out of it with company. The game doesn’t keep a list of the dead. It keeps 64 bytes.</p>
+
+<figure class="video wide"><video src="dead.mp4" poster="dead.png" width="768" height="576" autoplay muted loop playsinline controls preload="metadata" aria-label="A pale king in a crown walks out of a small green mound with a lit doorway, two grey hooded figures behind him in a line, up the grass and in among human cottages and keeps by the sea"></video><figcaption>A Hollow King and two of his household. They were all somebody’s neighbours once, and they’ve remembered where.</figcaption></figure>
+
+<h2>A byte for every patch</h2>
+<p>The island is 64 tiles by 64. We cut it into patches of eight by eight, which makes 64 of them, and each gets one byte: how many people have died here. No names, no dates. It’s that sort of afterlife.</p>
+<figure class="code"><figcaption>A death, written down</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; A people have died on tile (D, E): their patch remembers.</span>
+<span class="c">; Keeps BC. Changes AF, DE, HL.</span>
+<span class="l">count:</span>
+    ld l, a
+    ld a, d
+    or e
+    and $C0
+    ret nz                      <span class="c">; off the map</span>
+    ld a, e
+    and $38
+    ld e, a                     <span class="c">; y / 8 * 8</span>
+    ld a, d
+    rrca
+    rrca
+    rrca
+    and 7
+    or e                        <span class="c">; ... + x / 8: the patch, 0 to 63</span>
+    ld e, l
+    ld hl, dead
+    add hl, a                   <span class="c">; (a Z80N instruction, and a good one)</span>
+    ld a, (hl)
+    add a, e
+    jr nc, $+4
+    ld a, 255                   <span class="c">; that'll do</span>
+    ld (hl), a
+    ret</code></pre></figure>
+<p>People here die in all sorts of ways. They drown, walk into lava, get eaten by wolves, or live somewhere that has just become a volcano. Each of those had its own bit of code already, and each now has one extra line that calls this. A champion counts as eight. They’d have insisted.</p>
+<p>The byte stops at 255. Nobody has needed to know more than that.</p>
+
+<h2>A grave opens</h2>
+<p>Every two and a half seconds the game looks for the patch with the most dead. If that’s 24 or more, it tries eight random tiles there, and the first with nothing on it or beside it becomes a barrow. If all eight are taken, it’ll be back.</p>
+<p>Where does 24 come from? We let the machine play four long games and counted. Between 12 and 42 people were dead after four minutes, and 107 to 531 after thirteen. The worst single patch had 8 to 30, then 23 to 168. So 24 on one patch puts the first barrow somewhere in the middle of a game, when you’ve stopped expecting it.</p>
+<p>The new barrow then takes everybody buried nearby, and the counts go back to nothing. Every 16 make it a point stronger. After that it helps itself again every round, so a war on its doorstep keeps it fed.</p>
+<figure class="code"><figcaption>Nine patches, laid to rest</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; A = the dead of the nine patches round tile (B, C), 255 at most.</span>
+<span class="c">; They're at rest after. Changes F, BC, DE, HL.</span>
+<span class="l">rest:</span>
+    ld a, b
+    call .eighth
+    ld b, a
+    ld a, c
+    call .eighth
+    ld c, a                     <span class="c">; (B, C) = the patch</span>
+    ld de, $FF00                <span class="c">; D = -1, 0, 1: the row. E = the dead so far</span>
+<span class="l">.row:</span>
+    ld a, c
+    add a, d
+    cp 8
+    jr nc, .next_row            <span class="c">; off the map (-1 is 255)</span>
+    add a, a
+    add a, a
+    add a, a
+    ld l, a                     <span class="c">; L = the row's first patch</span>
+    push de
+    ld d, $FF
+<span class="l">.col:</span>
+    ld a, b
+    add a, d
+    cp 8
+    jr nc, .next_col
+    add a, l
+    push hl
+    ld hl, dead
+    add hl, a
+    ld a, (hl)
+    ld (hl), 0                  <span class="c">; rest</span>
+    pop hl
+    add a, e
+    jr nc, $+4
+    ld a, 255
+    ld e, a
+<span class="l">.next_col:</span>
+    inc d
+    ld a, d
+    cp 2
+    jr nz, .col
+    pop af                      <span class="c">; (A = the D we pushed; E keeps its count)</span>
+    ld d, a
+<span class="l">.next_row:</span>
+    inc d
+    ld a, d
+    cp 2
+    jr nz, .row
+    ld a, e
+    ret
+<span class="l">.eighth:</span>
+    rrca
+    rrca
+    rrca
+    and 7
+    ret</code></pre></figure>
+<p>That one routine does three jobs. It gives the barrow its strength. It stops a second barrow rising on the same spot a moment later. And when you’ve finally got rid of one, we call it again and throw the answer away, and the place is at peace until you spoil it.</p>
+<a class="shot wide" href="../../shots/barrow.png" data-caption="A barrow, with its door open. That means they’re out."><img src="../../shots/barrow.png" width="640" height="512" loading="lazy" alt="A small green mound with a lit doorway on grass near the sea, a pale crowned figure and two grey hooded ones walking away from it towards a human town"><span>A barrow, with its door open. That means they’re out.</span></a>
+
+<h2>Four beasts, one at a time</h2>
+<p>The other new arrival is a herd: four large things with horns, following one another about on the grass. They keep in line the way <a href="../wolves-and-a-troll/">the wolves</a> do.</p>
+<p>At first all four chose their next step in the same tick, then looked round for champions, then checked what they were standing on. That took as long as the screen takes to draw ten lines, every sixteenth tick. We allow a new feature three. A busy moment at 60 Hz has about 24 to spare, and four new things wanted some that day.</p>
+<p>Nothing needed to be faster. It needed to be somewhere else. A beast takes 16 ticks to cross a tile, and for 15 of them there’s nothing to decide. So now everybody has a turn.</p>
+<figure class="code"><figcaption>Whose turn is it?</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; The herd's turn, every other tick while it walks. A tile takes 8 turns.</span>
+<span class="l">herd:</span>
+    ld hl, turn
+    ld a, (hl)
+    inc a
+    and 7
+    ld (hl), a
+    jp z, leader                <span class="c">; 0: the one in front picks its next tile</span>
+    cp 4
+    jp c, follower              <span class="c">; 1, 2, 3: beast A goes after the one ahead</span>
+    jp z, look_round            <span class="c">; 4: is anybody coming for us?</span>
+    cp 5
+    jp z, trample               <span class="c">; 5: and what are we standing on?</span>
+    ret                         <span class="c">; 6, 7: chew</span></code></pre></figure>
+<p>The followers don’t wait for their turn. They carry on the way they were going, so each changes direction a moment after the one in front, which is what cattle do anyway. It looked better before we’d noticed it was faster.</p>
+<p>The herd and the dead together now take 0.8 of a line on an average tick, and more than 2.9 on only one in a hundred.</p>
+<a class="shot wide" href="../../shots/herd.png" data-caption="Four beasts, four turns, and what they did to the town while they were at it."><img src="../../shots/herd.png" width="640" height="512" loading="lazy" alt="Four big brown horned beasts in a line through the middle of a crowded human town, the panel reading: The herd came through"><span>Four beasts, four turns, and what they did to the town while they were at it.</span></a>
+
+<h2>If you try it</h2>
+<ul>
+<li><b>Count people, not deaths.</b> One walker here can stand for a whole household. If each counted as one, the big disasters would hardly show.</li>
+<li><b>Clear the count when you use it.</b> Otherwise the busiest graveyard on the map gets a new barrow every few minutes, for ever.</li>
+<li><b>Decide who doesn’t count.</b> The herd squashes people too, but we say those were moved on. Otherwise one bad-tempered herd could dig its own barrows.</li>
+<li><b>Give wanderers a way to give up.</b> A herd that couldn’t reach where it was going stepped back and forth between two tiles all game. After 20 steps they think of somewhere else.</li>
+<li><b>Let the player undo it.</b> A barrow is gone if you dig its tile lower. This is a game about moving earth, and it would be odd if that didn’t work.</li>
+</ul>
+<div class="facts"><p><b>Checked in:</b> JNEXT. The counting and the resting on this page: 2,276 deaths and 60 burials at random places, against the same thing in Python, every patch the same. In the game, the same world played twelve ways ends with the same barrows, and eight whole games raised ten of them. <b>Not yet in CSpect or on a real Next.</b></p></div>
+<div class="facts"><p><b>Yours to use.</b> The code on this page is under the MIT licence: copyright 2026 mikeynma, use it, change it, share it, keep this notice. The game itself, its art and its words are all rights reserved.</p></div>
+<p>Next: <a href="../never-the-good-one/">Never the good one</a>, <a href="../small-print/">The small print</a>, <a href="../playing-with-fire/">Playing with fire</a>, <a href="../wolves-and-a-troll/">Wolves and a troll</a>, <a href="../finding-the-way/">Finding the way</a>, <a href="../which-way-is-up/">Which way is up?</a>, <a href="../moving-the-earth/">Moving the earth</a>, <a href="../view-box/">You are here</a>, <a href="../letters/">A hand of its own</a>, <a href="../music/">Music that keeps watch</a>, <a href="../small-from-big/">Keep the roof</a>, or <a href="../../">back to the game</a>.</p>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><p><span class="feedback">Found a bug, or want to tell us what you think? <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#109;&#105;&#107;&#101;&#121;&#110;&#109;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;?subject=Lay%20of%20the%20Land%20feedback">Email &#109;&#105;&#107;&#101;&#121;&#110;&#109;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></span><br>Lay of the Land is a game in the making for the ZX Spectrum Next. <a href="https://mikeynma.github.io/">More games for the Next</a>.</p></div></footer>
+<dialog class="lightbox" aria-label="Picture">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-close" type="button" aria-label="Close" autofocus>&times;</button>
+</dialog>
+<script src="../../site.js"></script>
+</body>
+</html>

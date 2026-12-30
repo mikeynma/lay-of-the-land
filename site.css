@@ -105,7 +105,7 @@ figcaption, .shot span { display: block; margin-top: 12px; font-size: 0.93rem; l
 
 /* how to play */
 .howto { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 44px; align-items: start; }
-.keys { grid-row: span 2; }
+.more, .needs { margin-top: 44px; }
 table { width: 100%; border-collapse: collapse; font-size: 0.96rem; }
 caption { text-align: left; font: 24px/1.2 var(--pixel); margin-bottom: 14px; }
 thead th { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
@@ -118,6 +118,9 @@ kbd { display: inline-block; min-width: 1.75em; padding: 1px 7px; font: 600 0.8r
 .howto li { margin-bottom: 8px; }
 .howto li::marker { color: var(--gold); }
 .howto b { color: var(--fg); }
+.tips ul + h3 { margin-top: 30px; }
+.spells { margin-top: 44px; }
+.spells td:last-child, .spells th:last-child { padding-right: 0; text-align: right; }
 
 /* how it's made, and what's to come */
 .reads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 32px; margin-bottom: 80px; }
@@ -164,6 +167,7 @@ kbd { display: inline-block; min-width: 1.75em; padding: 1px 7px; font: 600 0.8r
 .steps { display: grid; grid-template-columns: repeat(3, 320px); gap: 28px; justify-content: center; margin-block: 30px; }     /* three 40x40 pictures, exactly 8 to 1 */
 .article .steps .shot { margin: 0; }
 .article h3 { margin-top: 36px; }
+.article table { margin: 24px 0 30px; }
 code { font: 0.87em ui-monospace, "Cascadia Mono", Consolas, monospace; color: #ffe6a8; }
 .code { margin: 24px 0 30px; border: 2px solid #35334a; background: #07070f; }
 .code figcaption { margin: 0; padding: 9px 16px; border-bottom: 2px solid #35334a; background: #14131f; color: var(--muted); }
