@@ -53,8 +53,8 @@
     <h2>A god’s day’s work</h2>
     <div class="played">
       <figure class="video">
-        <video src="gameplay.mp4" poster="gameplay.jpg" width="640" height="512" autoplay muted loop playsinline controls preload="metadata" aria-label="A few moments of play, with the sound off until you turn it on: a snow-topped volcano among human huts is levelled and people build where its sides were; a dwarf shrine goes up on flat land and the ground is raised under it into a rocky hill; an orc champion is sent off to a human village; the Deep Mother's Undermine drops an elf village two steps, homes and all; then the view pulls out to the far view and the world map"></video>
-        <figcaption>The game as it is now: a volcano gets flattened for housing, a shrine gets a hill, an orc gets a posting abroad, some elves get a hole, and the view pulls out to the whole island.</figcaption>
+        <video src="gameplay.mp4" poster="gameplay.jpg" width="640" height="512" autoplay muted loop playsinline controls preload="metadata" aria-label="A few moments of play, with the sound off until you turn it on: a dwarf shrine goes up on flat land and the ground is raised under it into a rocky hill; a rival's bar is clicked, the Hunger is given mana and signs a truce; wolves visit a village; a forest is set on fire among human keeps; then the view pulls out to the far view and the world map"></video>
+        <figcaption>The game as it is now: a shrine gets a hill, the Hunger gets a present, some wolves get their dinner, a forest gets hot, and the view pulls out to the whole island.</figcaption>
       </figure>
       <ol class="day">
         <li><b>Shape the land.</b> Raise it, sink it, or hold L and drag to make it flat. It costs mana, and it only works near your own people. You’re a god, not a contractor.</li>
@@ -136,6 +136,8 @@
     <a class="shot" href="shots/stone.png" data-caption="A standing stone and a chapel beside it. Another 36 seconds and the Vision is ours."><img src="shots/stone.png" width="640" height="512" loading="lazy" alt="A grey standing stone with a gold rune, lit up, beside a small white chapel with an orange roof, among human homes near the shore"><span>A standing stone, teaching.</span></a>
     <a class="shot" href="shots/spells.png" data-caption="The book so far: your god’s own power, the Volcano, Wildfire, Plenty and the Vision."><img src="shots/spells.png" width="640" height="512" loading="lazy" alt="The panel showing five numbered pictures: a bolt, a volcano, a flame, a yellow flower and an eye, under a view of keeps in a forest"><span>The spellbook. Pick one.</span></a>
     <a class="shot" href="shots/wildfire.png" data-caption="Wildfire. The keeps are fine. The trees have had better days."><img src="shots/wildfire.png" width="640" height="512" loading="lazy" alt="Glowing red and black tiles in a broken ring round grey keeps, bright grass inside the ring and dark forest outside it"><span>Wildfire.</span></a>
+    <a class="shot" href="shots/treaty.png" data-caption="A truce with the Hunger. It cost 200 mana and some dignity."><img src="shots/treaty.png" width="640" height="512" loading="lazy" alt="A dark box over the island with an orc in it, headed The Hunger, saying: You had me at 'surrender'. Below, four numbered choices"><span>A truce with the Hunger.</span></a>
+    <a class="shot" href="shots/oath.png" data-caption="The same truce, broken in under a second."><img src="shots/oath.png" width="640" height="512" loading="lazy" alt="The same box a moment later: at war, mood cold in red, trust none in red, and the Hunger says: So that's your word."><span>The same truce, a moment later.</span></a>
     <a class="shot" href="shots/power-before.png" data-caption="Before. Elf keeps on the dwarves’ border, and a god with 469 mana."><img src="shots/power-before.png" width="640" height="512" loading="lazy" alt="Pale elf keeps on flat forest land, dwarf halls below them, and the pointer beside the nearest keep"><span>Before. Elf keeps, with a nice flat bit of forest.</span></a>
     <a class="shot" href="shots/power.png" data-caption="After Undermine, which is one way to settle an argument about land."><img src="shots/power.png" width="640" height="512" loading="lazy" alt="The same place with a wide dark pit where the nearest keeps were, and people standing about in it"><span>After Undermine. Nobody lives there now.</span></a>
     <a class="shot" href="shots/far.png" data-caption="The far view: four times the land, for planning."><img src="shots/far.png" width="640" height="512" loading="lazy" alt="The island from further out: lakes, swamp, a volcano with lava and snow, and dozens of tiny houses and people"><span>The far view: four times the land.</span></a>
@@ -166,6 +168,7 @@
             <tr><th scope="row">A spell, once you know one</th><td>The same button, its picture, then the land</td><td><kbd>G</kbd>, <kbd>1</kbd> to <kbd>6</kbd>, then click</td></tr>
             <tr><th scope="row">Your champion</th><td>Its button, then the land</td><td><kbd>F</kbd>, then click</td></tr>
             <tr><th scope="row">Pay off wolves, or a troll</th><td></td><td>Point at them, <kbd>Y</kbd></td></tr>
+            <tr><th scope="row">Talk to another god</th><td>Its bar on the panel</td><td><kbd>D</kbd>, then <kbd>1</kbd> to <kbd>4</kbd></td></tr>
             <tr><th scope="row">Pause</th><td></td><td><kbd>0</kbd></td></tr>
             <tr><th scope="row">Speed</th><td></td><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td></tr>
           </tbody>
@@ -186,6 +189,9 @@
           <li>Two champions who meet will fight. High ground helps, and so do friends standing near. The loser runs home. Losing again before the wound heals is the end of them.</li>
           <li>Four standing stones each teach a spell. Get a shrine of yours to reach one for a minute, with no other god’s reaching it too, and the spell is yours for good. Press <kbd>G</kbd> to see what you know.</li>
           <li>Clearing a lair gives you three free goes at a spell you haven’t learnt. Try before you pray.</li>
+          <li>Every god but you starts at war with everyone. Press <kbd>D</kbd> to change that: a truce first, then trade, a pact, an alliance, a step a minute at most. If a god won’t have it, it tells you why.</li>
+          <li>A truce binds you for four minutes. Break it early and your own villages think less of you. If you’re the Ledger-Father, a lot less.</li>
+          <li>If an ally is the only other god left, you’ve both won. Keep a friend, or keep swinging. It’s hard to do both.</li>
           <li>Wolves live in the deep forest, and every couple of minutes they visit somebody. Send your champion to the den, plant your banner beside it, or cut the forest down round their ears. Or point at it and press <kbd>Y</kbd>: for 150 mana they’ll go and bother another god.</li>
           <li>There may be a troll on the bridge. He takes a little mana from everyone who crosses, and if you haven’t any, he takes them.</li>
           <li>Want a quieter island? Press <kbd>W</kbd> on the screen that asks where your people begin: <i>Tame</i> has nothing wild on it, and <i>Feral</i> has rather a lot.</li>
@@ -210,9 +216,10 @@
 <section id="made" class="layer deep">
   <div class="wrap">
     <h2>How this was made</h2>
-    <p class="sub">Nine bits of the game, taken apart for anyone who writes for the Next. The code shown is MIT: help yourself.</p>
+    <p class="sub">Ten bits of the game, taken apart for anyone who writes for the Next. The code shown is MIT: help yourself.</p>
     <div class="reads">
       <a class="read" href="made/moving-the-earth/"><img src="shots/shape-3.png" width="640" height="512" loading="lazy" alt=""><span><b>Moving the earth</b>A sloped isometric land where raising a corner redraws only the tiles that changed, and never while the beam is on them.</span></a>
+      <a class="read" href="made/small-print/"><img src="shots/treaty.png" width="640" height="512" loading="lazy" alt=""><span><b>The small print</b>Four gods, six treaties, and how one byte each keeps everybody honest.</span></a>
       <a class="read" href="made/playing-with-fire/"><img src="shots/wildfire.png" width="640" height="512" loading="lazy" alt=""><span><b>Playing with fire</b>A forest fire that costs the same however big it gets, because only one burning tile ever matters.</span></a>
       <a class="read" href="made/which-way-is-up/"><img src="made/which-way-is-up/card.png" width="640" height="400" loading="lazy" alt=""><span><b>Which way is up?</b>Nobody could tell a hill from a field. A tone for each height, light from one side, and 24 tiles hidden in the gaps.</span></a>
       <a class="read" href="made/wolves-and-a-troll/"><img src="shots/wolves.png" width="640" height="512" loading="lazy" alt=""><span><b>Wolves and a troll</b>A pack that follows its leader with nine bytes of table, and how to tell a bridge from a beach.</span></a>
@@ -226,7 +233,7 @@
     <h2 id="plans">Still to come</h2>
     <p class="sub">Plans, not promises. None of this is in the game yet.</p>
     <ul class="plans">
-      <li><b>Treaties</b> with the other gods, and the consequences of breaking them.</li>
+      <li><b>Ruins</b> with something in them, which is not always good news.</li>
       <li><b>More spells,</b> and what happens when two of them meet.</li>
       <li><b>More wild things.</b> Kings who won’t stay buried, and whatever it is that has the horns.</li>
       <li><b>A campaign</b> across a string of lands, beside the single-island game.</li>
@@ -239,6 +246,17 @@
     <h2>News</h2>
     <div class="log">
       <!--new-->
+      <article>
+        <h3><time datetime="2026-12-30">30 December 2026</time></h3>
+        <ul>
+          <li><b>You can talk to the other gods.</b> Click one’s bar on the panel, or press <kbd>D</kbd>. You’ll see what it thinks of you, whether it trusts you, and what it would like you to do about it.</li>
+          <li><b>Treaties.</b> A truce keeps you off each other’s land. Trade shares the takings. A pact calls off the shrines, and an alliance means you can win together.</li>
+          <li><b>Broken promises.</b> A truce is for four minutes. Break one and that god never quite trusts you again, the others take note, and so do your own villages.</li>
+          <li><b>Presents.</b> Mana goes down well. A whole village goes down better, though nobody has asked the village.</li>
+          <li><b>They’ll come to you.</b> With offers when they’re worried, and with demands when you ought to be. Their bar blinks. You’ve a minute to answer.</li>
+          <li><b>They talk to each other too.</b> Get too far ahead and you may find the rest have been in touch.</li>
+        </ul>
+      </article>
       <article>
         <h3><time datetime="2026-12-28">28 December 2026</time></h3>
         <ul>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The small print: how Lay of the Land was made</title>
+<meta name="description" content="How four gods in a ZX Spectrum Next game keep their treaties: a table of promises boiled down to one byte a side, and how a rival decides whether it likes you. With the Z80N code.">
+<meta property="og:title" content="The small print: how Lay of the Land was made">
+<meta property="og:description" content="How four gods in a ZX Spectrum Next game keep their treaties: a table of promises boiled down to one byte a side, and how a rival decides whether it likes you. With the Z80N code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mikeynma.github.io/lay-of-the-land/made/small-print/">
+<meta property="og:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://mikeynma.github.io/lay-of-the-land/made/small-print/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/lay-of-the-land/share.jpg">
+<meta name="theme-color" content="#00001a">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/lay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/next/">&larr; All ZX Spectrum Next games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon-32.png" width="32" height="32" alt=""><span>Lay of the Land</span></a>
+    <nav aria-label="Pages"><a href="../../#play">The game</a><a href="../../#made">How it’s made</a><a href="../../#changes">News</a></nav>
+  </div>
+</header>
+<main id="main" class="article">
+<div class="wrap">
+<a class="back" href="../../#made">&lsaquo; How this was made</a>
+
+<h1>The small print</h1>
+<p class="lead">Four gods can sign treaties with each other now. That’s six pairs, five kinds of promise, and about a dozen things you mustn’t do. We didn’t want to teach the rules to all dozen.</p>
+
+<a class="shot wide" href="../../shots/treaty.png" data-caption="A truce with the Hunger. It cost 200 mana and some dignity."><img src="../../shots/treaty.png" width="640" height="512" alt="A dark box over the island with an orc in it, headed The Hunger, saying: You had me at 'surrender'. Below, four numbered choices"><span>A truce, freshly signed.</span></a>
+
+<h2>One question, asked in one place</h2>
+<p>Under a truce you can’t dig up their land, drop a volcano on it, or sink their shrines. Nor can they do it to you, and nor can their champions, or their own plans for next week.</p>
+<p>The lucky part is that all of those already asked the same thing first: is this place in my reach? You can only do anything near your own people, so there’s a map with a byte for every corner of the island, and a bit in it for each god who can reach that corner.</p>
+<p>So the treaties live there. Each god has one more byte: a bit for everybody it has promised to leave alone. Take the corner’s byte, AND it with that, and if anything’s left, hands off.</p>
+<figure class="code"><figcaption>May I?</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; Side A acts on land whose byte (bit s: side s reaches it) is E.</span>
+<span class="c">; HL = a byte for each side: whom it must leave alone.</span>
+<span class="c">; Carry if a treaty forbids it. Keeps BC, DE. Changes AF, HL.</span>
+<span class="l">barred:</span>
+    add hl, a
+    ld a, (hl)
+    and e
+    ret z
+    scf
+    ret</code></pre></figure>
+<p>Shaping, powers, spells and the rivals’ own schemes all obeyed the first truce without a line of them changing. The panel only had to learn to say OUR TREATY FORBIDS IT.</p>
+
+<h2>Boiling it down</h2>
+<p>The promises themselves are a table of 16: how things stand between each god and each other god, from 0, at war, to 4, allies. When one changes, we make the bytes again. It’s the sort of loop that takes longer to explain than to run.</p>
+<figure class="code"><figcaption>From the table to a byte each</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; Fill the 4 bytes at HL: byte s has bit b set if the treaty between s and b</span>
+<span class="c">; is A or better. Changes AF, BC, DE, HL.</span>
+<span class="l">masks:</span>
+    ld (.least + 1), a
+    ld de, rung + 15            <span class="c">; the table's last, and backwards</span>
+    ld a, 3
+    add hl, a
+    ld c, 4
+<span class="l">.side:</span>
+    ld (hl), 0
+    ld b, 4
+<span class="l">.other:</span>
+    ld a, (de)
+    dec de
+<span class="l">.least:</span>
+    cp 0                        <span class="c">; (the 0 is written over: carry if it's less)</span>
+    ccf
+    rl (hl)
+    djnz .other
+    dec hl
+    dec c
+    jr nz, .side
+    ret</code></pre></figure>
+<p>Call it once for “a truce or better” and again for “a pact or better”, because a pact forbids more. That second byte is the one the shrines look at.</p>
+
+<h2>Does it like you?</h2>
+<p>Each god keeps two numbers about each of the others. Mood goes up with presents and down with volcanoes, and drifts back to normal in between. Trust goes up slowly for as long as you keep your word, and falls off a cliff when you don’t.</p>
+<p>To judge an offer, take the mood, add half the trust, and see if it’s enough. A truce needs 184. An alliance needs 250. Then there’s strength: if you’re twice as strong as they are, add 32 for fear. If you’re half as strong, take off 48 for scorn.</p>
+<p>That was all sensible, and it meant the rivals never signed a thing with each other. The strong ones looked down on the weak ones, and the equal ones could take it or leave it.</p>
+<p>What they were missing was an enemy. So now, if some third god is more than twice as strong as both of them, they add 24 and forget about scorn. It’s one small test, and it changed the whole game: get too far ahead and the others start signing things behind your back.</p>
+<a class="shot wide" href="../../shots/oath.png" data-caption="A moment later. Mood and trust, both in red."><img src="../../shots/oath.png" width="640" height="512" loading="lazy" alt="The same box a moment later: at war, mood cold in red, trust none in red, and the Hunger says: So that's your word."><span>Trust, falling off a cliff.</span></a>
+
+<h2>The game that wouldn’t end</h2>
+<p>We test by letting the machine play whole games with nobody watching. For this we made a player who says yes to everything. In one of its games all four gods ended up in pacts with each other, very content, for ever.</p>
+<p>Pacts were meant to wear thin when one side outgrows the other, and they did lose 24 points of mood a minute. Unfortunately, moods recover at 23 a minute. We’d built a very long sulk of one point. It’s 36 now, and a lopsided pact lasts about four minutes unless you keep the presents coming.</p>
+
+<h2>If you try it</h2>
+<ul>
+<li><b>Find the question everybody already asks,</b> and put the treaty in there. If there isn’t one, that’s the thing to build first.</li>
+<li><b>Write each promise down both ways round.</b> It’s a wasted byte, and it saves working out whose name goes first.</li>
+<li><b>Say why not.</b> A god that just says no feels broken. Ours says WHY SPARE THE WEAK? and you know what to do about it.</li>
+<li><b>Wait for the key to come up.</b> <kbd>M</kbd> closes the screen. It also digs. In our first build, anyone who left the talks politely dug a small hole on the way out.</li>
+</ul>
+<div class="facts"><p><b>Checked in:</b> JNEXT. The code above on 250 random sets of treaties, against the same thing in Python: every one the same. In the game, the same world played twelve ways ends with the same treaties. <b>Not yet in CSpect or on a real Next.</b></p></div>
+
+<div class="facts"><p><b>Yours to use.</b> The code on this page is under the MIT licence: copyright 2026 mikeynma, use it, change it, share it, keep this notice. The game itself, its art and its words are all rights reserved.</p></div>
+<p>Next: <a href="../playing-with-fire/">Playing with fire</a>, <a href="../wolves-and-a-troll/">Wolves and a troll</a>, <a href="../finding-the-way/">Finding the way</a>, <a href="../which-way-is-up/">Which way is up?</a>, <a href="../moving-the-earth/">Moving the earth</a>, <a href="../view-box/">You are here</a>, <a href="../letters/">A hand of its own</a>, <a href="../music/">Music that keeps watch</a>, <a href="../small-from-big/">Keep the roof</a>, or <a href="../../">back to the game</a>.</p>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><p><span class="feedback">Found a bug, or want to tell us what you think? <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#109;&#105;&#107;&#101;&#121;&#110;&#109;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;?subject=Lay%20of%20the%20Land%20feedback">Email &#109;&#105;&#107;&#101;&#121;&#110;&#109;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></span><br>Lay of the Land is a game in the making for the ZX Spectrum Next. <a href="https://mikeynma.github.io/">More games for the Next</a>.</p></div></footer>
+<dialog class="lightbox" aria-label="Picture">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-close" type="button" aria-label="Close" autofocus>&times;</button>
+</dialog>
+<script src="../../site.js"></script>
+</body>
+</html>
